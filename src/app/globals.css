@@ -1,3 +1,59 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * PixelMart design tokens (shadcn/ui CSS-variable convention).
+ * Palette: warm paper, charcoal ink, electric violet, coral highlight.
+ */
+@layer base {
+  :root {
+    --background: 40 30% 97%; /* #faf7f1 warm off-white */
+    --foreground: 262 9% 13%; /* charcoal ink */
+    --card: 0 0% 100%;
+    --card-foreground: 262 9% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 262 9% 13%;
+    --primary: 262 89% 56%; /* electric violet #6c2bee */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 262 88% 48%;
+    --secondary: 40 22% 93%;
+    --secondary-foreground: 262 9% 16%;
+    --muted: 40 20% 93%;
+    --muted-foreground: 262 7% 42%;
+    --accent: 13 100% 95%; /* coral tint */
+    --accent-foreground: 13 90% 42%; /* coral ink */
+    --coral: 13 100% 65%; /* #ff6b4a */
+    --charcoal: 262 9% 13%;
+    --charcoal-foreground: 40 25% 94%;
+    --destructive: 4 82% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 20% 87%;
+    --input: 38 20% 85%;
+    --ring: 262 89% 56%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
