@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { CompareProvider } from "@/components/compare/compare-provider";
 import { Toaster } from "@/components/feedback/toaster";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
@@ -35,9 +36,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        <Navbar />
-        <main id="main-content">{children}</main>
-        <Footer />
+        <CompareProvider>
+          <Navbar />
+          <main id="main-content">{children}</main>
+          <Footer />
+        </CompareProvider>
         <Toaster />
       </body>
     </html>

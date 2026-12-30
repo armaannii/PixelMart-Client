@@ -30,6 +30,9 @@ export interface CurrentUserProfile {
   avatarUrl: string | null;
   bio: string | null;
   phone: string | null;
+  verificationStatus?: string;
+  verificationRejectionReason?: string | null;
+  verificationReviewedAt?: string | null;
 }
 
 export interface MySellerApplications {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { toast } from "@/components/feedback/toaster";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -102,6 +103,7 @@ export function Navbar() {
             </>
           ) : user ? (
             <>
+              <NotificationBell />
               <span className="flex max-w-44 items-center gap-2 text-sm font-medium text-foreground/80">
                 <span
                   aria-hidden="true"
@@ -132,30 +134,33 @@ export function Navbar() {
           )}
         </div>
 
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="relative block h-5 w-5" aria-hidden="true">
-            <span
-              className={cn(
-                "absolute left-0 top-[5px] h-0.5 w-5 rounded bg-current transition-transform duration-200",
-                open && "translate-y-[3px] rotate-45",
-              )}
-            />
-            <span
-              className={cn(
-                "absolute left-0 top-[13px] h-0.5 w-5 rounded bg-current transition-transform duration-200",
-                open && "-translate-y-[3px] -rotate-45",
-              )}
-            />
-          </span>
-        </Button>
+        <div className="flex items-center gap-1 md:hidden">
+          <NotificationBell />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="relative block h-5 w-5" aria-hidden="true">
+              <span
+                className={cn(
+                  "absolute left-0 top-[5px] h-0.5 w-5 rounded bg-current transition-transform duration-200",
+                  open && "translate-y-[3px] rotate-45",
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute left-0 top-[13px] h-0.5 w-5 rounded bg-current transition-transform duration-200",
+                  open && "-translate-y-[3px] -rotate-45",
+                )}
+              />
+            </span>
+          </Button>
+        </div>
       </nav>
 
       <AnimatePresence initial={false}>

@@ -13,6 +13,7 @@ export interface FeaturedCreator {
   name: string;
   avatarUrl: string | null;
   bio: string | null;
+  verified?: boolean;
   publishedCount: number;
   totalSales: number;
 }
@@ -36,6 +37,7 @@ export interface SellerProfile {
   name: string | null;
   avatarUrl: string | null;
   bio: string | null;
+  verified?: boolean;
   memberSince: string | null;
   publishedCount: number;
   totalSales: number;

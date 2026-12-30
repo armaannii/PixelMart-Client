@@ -1,3 +1,4 @@
+import { BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -89,7 +90,15 @@ async function CreatorsContent() {
               {initials(creator.name)}
             </span>
           )}
-          <h3 className="mt-4 font-display text-lg font-bold tracking-tight">{creator.name}</h3>
+          <h3 className="mt-4 flex items-center justify-center gap-1.5 font-display text-lg font-bold tracking-tight">
+            {creator.name}
+            {creator.verified ? (
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                <BadgeCheck className="size-4" aria-hidden="true" />
+                <span className="sr-only">Verified seller</span>
+              </span>
+            ) : null}
+          </h3>
           {creator.bio ? (
             <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">
               {creator.bio}

@@ -1,6 +1,8 @@
-import { ImageOff, Star } from "lucide-react";
+import { BadgeCheck, ImageOff, Star } from "lucide-react";
 import Link from "next/link";
 
+import { CompareToggleButton } from "@/components/compare/compare-toggle-button";
+import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,7 +14,7 @@ export interface ProductCardData {
   slug: string;
   description?: string;
   category?: { id: string; name?: string; slug?: string } | string | null;
-  seller?: { id: string; name?: string; avatarUrl?: string | null } | null;
+  seller?: { id: string; name?: string; avatarUrl?: string | null; verified?: boolean } | null;
   /** Regular price. */
   price: number;
   /** Discounted selling price, when present. */
@@ -66,11 +68,15 @@ export function ProductCard({
   href,
   currencyCode = "USD",
   className,
+  showWishlistButton = false,
+  showCompareButton = false,
 }: {
   product: ProductCardData;
   href?: string;
   currencyCode?: string;
   className?: string;
+  showWishlistButton?: boolean;
+  showCompareButton?: boolean;
 }) {
   const format = currencyFormatter(currencyCode);
   const effectivePrice = product.discountPrice ?? product.effectivePrice ?? product.price;
@@ -113,6 +119,13 @@ export function ProductCard({
             Featured
           </Badge>
         ) : null}
+        {showWishlistButton ? (
+          <WishlistButton
+            productId={product.id}
+            productName={product.name}
+            className="absolute right-3 top-3 size-9"
+          />
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
@@ -125,7 +138,15 @@ export function ProductCard({
           {product.name}
         </h3>
         {product.seller?.name ? (
-          <p className="mt-1 text-sm text-muted-foreground">by {product.seller.name}</p>
+          <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
+            by {product.seller.name}
+            {product.seller.verified ? (
+              <span className="inline-flex items-center gap-0.5 font-medium text-primary">
+                <BadgeCheck className="size-3.5" aria-hidden="true" />
+                <span className="sr-only">Verified seller</span>
+              </span>
+            ) : null}
+          </p>
         ) : null}
 
         {typeof product.rating === "number" && product.reviewsCount ? (
@@ -150,14 +171,19 @@ export function ProductCard({
               </span>
             ) : null}
           </p>
-          <Button size="sm" variant="charcoal" asChild>
-            <Link
-              href={href ?? `/products/${product.slug}`}
-              aria-label={`View details for ${product.name}`}
-            >
-              View
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            {showCompareButton ? (
+              <CompareToggleButton productId={product.id} productName={product.name} />
+            ) : null}
+            <Button size="sm" variant="charcoal" asChild>
+              <Link
+                href={href ?? `/products/${product.slug}`}
+                aria-label={`View details for ${product.name}`}
+              >
+                View
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </article>

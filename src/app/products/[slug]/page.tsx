@@ -1,10 +1,12 @@
-import { Download, FileArchive, ShieldCheck, Star, Tag } from "lucide-react";
+import { BadgeCheck, Download, FileArchive, ShieldCheck, Star, Tag } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
+import { CompareToggleButton } from "@/components/compare/compare-toggle-button";
 import { DownloadButton } from "@/components/downloads/download-button";
+import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { ProductActions } from "@/components/product/product-actions";
 import { ProductReviews } from "@/components/reviews/product-reviews";
 import { ProductGallery, type GalleryImage } from "@/components/product/product-gallery";
@@ -211,6 +213,18 @@ export default async function ProductDetailsPage({
                   productName={product.name}
                   className="mt-3 h-12 w-full"
                 />
+                <div className="mt-3 flex gap-2">
+                  <WishlistButton
+                    productId={product.id}
+                    productName={product.name}
+                    className="h-11 flex-1"
+                  />
+                  <CompareToggleButton
+                    productId={product.id}
+                    productName={product.name}
+                    className="h-11 flex-1"
+                  />
+                </div>
               </div>
 
               <dl className="mt-6 space-y-3 border-t border-border pt-5 text-sm">
@@ -272,8 +286,14 @@ export default async function ProductDetailsPage({
                     </span>
                   )}
                   <div className="min-w-0">
-                    <p className="truncate font-display text-base font-bold">
+                    <p className="flex items-center gap-1.5 truncate font-display text-base font-bold">
                       {seller.name ?? "Seller"}
+                      {seller.verified ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                          <BadgeCheck className="size-4 shrink-0" aria-hidden="true" />
+                          Verified
+                        </span>
+                      ) : null}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {seller.publishedCount} published{" "}

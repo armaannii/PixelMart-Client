@@ -19,6 +19,8 @@ export function ProductGrid({
   emptyState,
   hrefForProduct,
   className,
+  showWishlistButton = true,
+  showCompareButton = true,
 }: {
   products?: ProductCardData[];
   loading?: boolean;
@@ -27,6 +29,8 @@ export function ProductGrid({
   emptyState?: ReactNode;
   hrefForProduct?: (product: ProductCardData) => string;
   className?: string;
+  showWishlistButton?: boolean;
+  showCompareButton?: boolean;
 }) {
   if (loading) {
     return <ProductGridSkeleton count={columns === 2 ? 2 : 4} columns={columns} />;
@@ -51,6 +55,8 @@ export function ProductGrid({
           <ProductCard
             product={product}
             href={hrefForProduct ? hrefForProduct(product) : undefined}
+            showWishlistButton={showWishlistButton}
+            showCompareButton={showCompareButton}
           />
         </li>
       ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BadgeCheck,
   CreditCard,
   LayoutDashboard,
   Package,
@@ -25,6 +26,7 @@ const navItems = [
   { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
   { label: "Users", href: "/dashboard/admin/users", icon: Users },
   { label: "Seller Applications", href: "/admin/applications", icon: Store },
+  { label: "Seller Verifications", href: "/dashboard/admin/verifications", icon: BadgeCheck },
   { label: "Products", href: "/dashboard/admin/products", icon: Package },
   { label: "Orders", href: "/dashboard/admin/orders", icon: ShoppingBag },
   { label: "Payments", href: "/dashboard/admin/payments", icon: CreditCard },
