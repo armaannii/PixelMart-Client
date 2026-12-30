@@ -219,14 +219,19 @@ export default async function ExplorePage({
 
   return (
     <Container className="py-10 sm:py-14">
-      <div className="max-w-2xl">
-        <h1 className="font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-          Explore products
-        </h1>
-        <p className="mt-3 text-base leading-7 text-muted-foreground">
-          Search approved digital products by name, description, or tag — then narrow the results by
-          category, price, rating, and file type.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-2xl">
+          <h1 className="font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+            Explore products
+          </h1>
+          <p className="mt-3 text-base leading-7 text-muted-foreground">
+            Search approved digital products by name, description, or tag — then narrow the results
+            by category, price, rating, and file type.
+          </p>
+        </div>
+        <Button variant="outline" asChild>
+          <Link href="/recommendations">Try AI recommendations</Link>
+        </Button>
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[280px_1fr]">

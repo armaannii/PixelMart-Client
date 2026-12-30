@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 
 const navLinks = [
   { label: "Marketplace", href: "/explore" },
+  { label: "AI Discover", href: "/recommendations" },
   { label: "Trending", href: "/#trending" },
   { label: "My Orders", href: "/orders" },
   { label: "Sell on PixelMart", href: "/sell" },
