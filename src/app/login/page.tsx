@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signIn, useSession } from "@/lib/auth-client";
-import { getAuthErrorMessage, isValidEmail } from "@/lib/auth-validators";
+import { getAuthErrorMessage, isValidEmail, readReturnTo } from "@/lib/auth-validators";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -26,7 +26,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (session?.user) {
-      router.replace("/");
+      router.replace(readReturnTo());
     }
   }, [router, session]);
 
@@ -52,7 +52,7 @@ export default function LoginPage() {
     }
 
     toast.success("Welcome back", { description: "You are signed in." });
-    router.push("/");
+    router.push(readReturnTo());
     router.refresh();
   }
 

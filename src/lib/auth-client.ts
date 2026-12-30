@@ -16,3 +16,10 @@ export const authClient = createAuthClient({
 });
 
 export const { signIn, signUp, signOut, useSession } = authClient;
+
+/** Fetches a short-lived JWT for calling protected Express API routes. */
+export async function fetchAccessToken(): Promise<string | null> {
+  const { data, error } = await authClient.token();
+  if (error || !data?.token) return null;
+  return data.token;
+}

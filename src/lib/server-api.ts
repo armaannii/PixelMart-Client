@@ -31,6 +31,22 @@ export interface PublicReview {
 
 export type ProductList = PaginatedResult<ProductCardData>;
 
+export interface SellerProfile {
+  id: string;
+  name: string | null;
+  avatarUrl: string | null;
+  bio: string | null;
+  memberSince: string | null;
+  publishedCount: number;
+  totalSales: number;
+}
+
+export interface ProductDetails {
+  product: ProductCardData;
+  seller: SellerProfile | null;
+  reviews: PublicReview[];
+}
+
 function apiBaseUrl(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1").replace(/\/+$/, "");
 }

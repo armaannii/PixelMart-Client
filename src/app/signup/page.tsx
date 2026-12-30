@@ -17,6 +17,7 @@ import {
   isValidEmail,
   isValidHttpUrl,
   passwordChecks,
+  readReturnTo,
 } from "@/lib/auth-validators";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +40,7 @@ export default function SignupPage() {
 
   useEffect(() => {
     if (session?.user) {
-      router.replace("/");
+      router.replace(readReturnTo());
     }
   }, [router, session]);
 
@@ -81,7 +82,7 @@ export default function SignupPage() {
     }
 
     toast.success("Welcome to PixelMart", { description: "Your buyer account is ready." });
-    router.push("/");
+    router.push(readReturnTo());
     router.refresh();
   }
 

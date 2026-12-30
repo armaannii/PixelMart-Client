@@ -26,6 +26,12 @@ export interface ProductCardData {
   reviewsCount?: number;
   totalSales?: number;
   isFeatured?: boolean;
+  digitalFile?: {
+    storageKey?: string;
+    fileName?: string | null;
+    fileType?: string | null;
+    fileSize?: number | null;
+  } | null;
 }
 
 const currencyFormatter = (currencyCode: string) =>

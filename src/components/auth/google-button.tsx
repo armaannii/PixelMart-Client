@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/feedback/toaster";
 import { signIn } from "@/lib/auth-client";
+import { readReturnTo } from "@/lib/auth-validators";
 
 function GoogleIcon() {
   return (
@@ -23,7 +24,7 @@ export function GoogleButton({ onError }: { onError?: (message: string) => void 
 
   async function handleClick() {
     setLoading(true);
-    const { error } = await signIn.social({ provider: "google", callbackURL: "/" });
+    const { error } = await signIn.social({ provider: "google", callbackURL: readReturnTo() });
     if (error) {
       setLoading(false);
       const message = "Could not continue with Google. Please try again or use email instead.";

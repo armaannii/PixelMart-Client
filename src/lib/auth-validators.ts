@@ -25,6 +25,24 @@ export const passwordChecks: PasswordCheck[] = [
   },
 ];
 
+/** Only same-origin relative paths are honored as post-login destinations. */
+export function getSafeReturnPath(value: string | null | undefined): string {
+  if (!value) return "/";
+  try {
+    const url = new URL(value, "http://localhost");
+    if (url.origin !== "http://localhost") return "/";
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return "/";
+  }
+}
+
+/** Reads ?returnTo=… from the current URL (client-side only). */
+export function readReturnTo(): string {
+  if (typeof window === "undefined") return "/";
+  return getSafeReturnPath(new URLSearchParams(window.location.search).get("returnTo"));
+}
+
 export function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 }
