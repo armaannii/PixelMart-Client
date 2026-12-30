@@ -1,11 +1,12 @@
-import { BadgeCheck, Download, FileArchive, ShieldCheck, Star, Tag } from "lucide-react";
+import { Download, FileArchive, ShieldCheck, Star, Tag } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { EmptyState } from "@/components/feedback/empty-state";
 import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
+import { DownloadButton } from "@/components/downloads/download-button";
 import { ProductActions } from "@/components/product/product-actions";
+import { ProductReviews } from "@/components/reviews/product-reviews";
 import { ProductGallery, type GalleryImage } from "@/components/product/product-gallery";
 import { Badge } from "@/components/ui/badge";
 import { fetchApiData, type ProductDetails } from "@/lib/server-api";
@@ -205,6 +206,11 @@ export default async function ProductDetailsPage({
                   productSlug={product.slug}
                   productName={product.name}
                 />
+                <DownloadButton
+                  productId={product.id}
+                  productName={product.name}
+                  className="mt-3 h-12 w-full"
+                />
               </div>
 
               <dl className="mt-6 space-y-3 border-t border-border pt-5 text-sm">
@@ -301,50 +307,11 @@ export default async function ProductDetailsPage({
         >
           Reviews
         </h2>
-        {reviews.length === 0 ? (
-          <div className="mt-6">
-            <EmptyState
-              title="No reviews yet"
-              description="Be the first buyer to review this product after purchase."
-            />
-          </div>
-        ) : (
-          <ul className="mt-8 grid gap-5 md:grid-cols-2">
-            {reviews.map((review) => (
-              <li
-                key={review.id}
-                className="rounded-lg border border-border bg-card p-6 shadow-card"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <Stars rating={review.rating} />
-                  <span className="sr-only">Rated {review.rating} out of 5</span>
-                  {review.verifiedPurchase ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-foreground">
-                      <BadgeCheck className="size-3.5" aria-hidden="true" />
-                      Verified purchase
-                    </span>
-                  ) : null}
-                </div>
-                {review.title ? (
-                  <h3 className="mt-3 font-display text-base font-bold leading-snug">
-                    {review.title}
-                  </h3>
-                ) : null}
-                <blockquote className="mt-2 text-sm leading-6 text-muted-foreground">
-                  “{review.body}”
-                </blockquote>
-                <p className="mt-4 text-sm font-semibold">
-                  {review.buyer?.name ?? "Buyer"}
-                  <span className="ml-2 text-xs font-normal text-muted-foreground">
-                    {new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(
-                      new Date(review.createdAt),
-                    )}
-                  </span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ProductReviews
+          productId={product.id}
+          productSlug={product.slug}
+          initialReviews={reviews}
+        />
       </section>
     </Container>
   );

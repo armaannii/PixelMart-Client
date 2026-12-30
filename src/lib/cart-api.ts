@@ -1,4 +1,5 @@
 import type { ProductCardData } from "@/components/product/product-card";
+import type { PaginatedResult } from "@/lib/server-api";
 import { fetchAccessToken } from "@/lib/auth-client";
 
 export interface CartItem {
@@ -131,6 +132,10 @@ export async function fetchPaymentMethods(): Promise<PaymentMethodAvailability[]
   if (!response.ok) return [];
   const payload = (await response.json()) as { data?: PaymentMethodAvailability[] };
   return payload.data ?? [];
+}
+
+export function fetchMyOrders(page = 1, limit = 10): Promise<PaginatedResult<OrderSummary>> {
+  return authorizedRequest<PaginatedResult<OrderSummary>>(`/orders/me?page=${page}&limit=${limit}`);
 }
 
 export function fetchMyOrder(id: string): Promise<OrderSummary> {
