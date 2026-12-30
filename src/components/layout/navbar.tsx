@@ -2,9 +2,13 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { toast } from "@/components/feedback/toaster";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { signOut, useSession } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -29,8 +33,42 @@ export function Logo() {
   );
 }
 
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
+
 export function Navbar() {
+  const router = useRouter();
+  const { data: session, isPending } = useSession();
   const [open, setOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+
+  // An expired session is treated exactly like a signed-out visitor.
+  const expiresAt = session?.session?.expiresAt
+    ? new Date(session.session.expiresAt).getTime()
+    : null;
+  const user = expiresAt !== null && expiresAt < Date.now() ? null : (session?.user ?? null);
+
+  async function handleSignOut() {
+    setSigningOut(true);
+    const { error } = await signOut();
+    setSigningOut(false);
+    setOpen(false);
+
+    if (error) {
+      toast.error("Could not sign out", { description: "Please try again." });
+      return;
+    }
+
+    toast.success("Signed out", { description: "You have been signed out." });
+    router.push("/");
+    router.refresh();
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
@@ -53,13 +91,43 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" asChild>
-            <Link href="#components">Sign in</Link>
-          </Button>
-          <Button asChild>
-            <Link href="#components">Get started</Link>
-          </Button>
+        <div className="hidden items-center gap-2 md:flex" role="status">
+          {isPending ? (
+            <>
+              <Skeleton className="h-9 w-20" />
+              <Skeleton className="h-9 w-24" />
+              <span className="sr-only">Checking your session…</span>
+            </>
+          ) : user ? (
+            <>
+              <span className="flex max-w-44 items-center gap-2 text-sm font-medium text-foreground/80">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-accent font-display text-xs font-bold text-accent-foreground"
+                >
+                  {initials(user.name)}
+                </span>
+                <span className="truncate">{user.name}</span>
+              </span>
+              <Button
+                variant="ghost"
+                loading={signingOut}
+                disabled={signingOut}
+                onClick={handleSignOut}
+              >
+                Sign out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" asChild>
+                <Link href="/login">Sign in</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/signup">Get started</Link>
+              </Button>
+            </>
+          )}
         </div>
 
         <Button
@@ -110,18 +178,40 @@ export function Navbar() {
                   </Link>
                 </li>
               ))}
-              <li className="flex gap-2 px-3 pt-3">
-                <Button variant="outline" className="flex-1" asChild>
-                  <Link href="#components" onClick={() => setOpen(false)}>
-                    Sign in
-                  </Link>
-                </Button>
-                <Button className="flex-1" asChild>
-                  <Link href="#components" onClick={() => setOpen(false)}>
-                    Get started
-                  </Link>
-                </Button>
-              </li>
+              {isPending ? (
+                <li className="px-3 pt-3" role="status">
+                  <Skeleton className="h-11 w-full" />
+                  <span className="sr-only">Checking your session…</span>
+                </li>
+              ) : user ? (
+                <li className="px-3 pt-3">
+                  <p className="truncate pb-2 text-sm text-muted-foreground">
+                    Signed in as {user.email}
+                  </p>
+                  <Button
+                    variant="outline"
+                    className="w-full"
+                    loading={signingOut}
+                    disabled={signingOut}
+                    onClick={handleSignOut}
+                  >
+                    Sign out
+                  </Button>
+                </li>
+              ) : (
+                <li className="flex gap-2 px-3 pt-3">
+                  <Button variant="outline" className="flex-1" asChild>
+                    <Link href="/login" onClick={() => setOpen(false)}>
+                      Sign in
+                    </Link>
+                  </Button>
+                  <Button className="flex-1" asChild>
+                    <Link href="/signup" onClick={() => setOpen(false)}>
+                      Get started
+                    </Link>
+                  </Button>
+                </li>
+              )}
             </ul>
           </motion.div>
         )}
