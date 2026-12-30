@@ -1,25 +1,31 @@
 import { ImageOff, Star } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-/** Presentational product data. Screens fetch real data; this shape only drives display. */
+/** Shape returned by the public products API (Approved products only). */
 export interface ProductCardData {
   id: string;
-  title: string;
-  category: string;
-  sellerName?: string;
+  name: string;
+  slug: string;
+  description?: string;
+  category?: { id: string; name?: string; slug?: string } | string | null;
+  seller?: { id: string; name?: string; avatarUrl?: string | null } | null;
+  /** Regular price. */
   price: number;
-  originalPrice?: number;
-  /** 0–5, shown as stars. */
+  /** Discounted selling price, when present. */
+  discountPrice?: number | null;
+  effectivePrice?: number;
+  status?: string;
+  thumbnailUrl?: string | null;
+  previewImages?: string[];
+  tags?: string[];
   rating?: number;
   reviewsCount?: number;
-  imageUrl?: string;
-  imageAlt?: string;
-  badge?: string;
+  totalSales?: number;
+  isFeatured?: boolean;
 }
 
 const currencyFormatter = (currencyCode: string) =>
@@ -42,6 +48,11 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
+function categoryName(category: ProductCardData["category"]): string | undefined {
+  if (!category) return undefined;
+  return typeof category === "string" ? category : category.name;
+}
+
 export function ProductCard({
   product,
   href,
@@ -54,6 +65,12 @@ export function ProductCard({
   className?: string;
 }) {
   const format = currencyFormatter(currencyCode);
+  const effectivePrice = product.discountPrice ?? product.effectivePrice ?? product.price;
+  const hasDiscount =
+    typeof product.discountPrice === "number" && product.discountPrice < product.price;
+  const discountPercent = hasDiscount
+    ? Math.round(((product.price - effectivePrice) / product.price) * 100)
+    : 0;
 
   return (
     <article
@@ -63,45 +80,53 @@ export function ProductCard({
       )}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
-        {product.imageUrl ? (
-          <Image
-            src={product.imageUrl}
-            alt={product.imageAlt ?? product.title}
-            fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+        {product.thumbnailUrl ? (
+          // Seller-hosted images can come from any host, so the plain img tag
+          // avoids locking the optimizer to a remote-pattern allow-list.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={product.thumbnailUrl}
+            alt={product.name}
+            loading="lazy"
+            className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
+          <div className="flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-secondary via-muted to-accent text-muted-foreground">
             <ImageOff className="size-8" aria-hidden="true" />
-            <span className="text-xs font-medium">No preview image</span>
+            <span className="text-xs font-medium">{product.name}</span>
           </div>
         )}
-        {product.badge ? (
+        {hasDiscount ? (
           <Badge variant="coral" className="absolute left-3 top-3 shadow-sm">
-            {product.badge}
+            −{discountPercent}%
+          </Badge>
+        ) : product.isFeatured ? (
+          <Badge variant="charcoal" className="absolute left-3 top-3 shadow-sm">
+            Featured
           </Badge>
         ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-semibold text-accent-foreground">{product.category}</p>
+        {categoryName(product.category) ? (
+          <p className="text-xs font-semibold text-accent-foreground">
+            {categoryName(product.category)}
+          </p>
+        ) : null}
         <h3 className="mt-1.5 line-clamp-2 font-display text-lg font-bold leading-snug tracking-tight">
-          {product.title}
+          {product.name}
         </h3>
-        {product.sellerName ? (
-          <p className="mt-1 text-sm text-muted-foreground">by {product.sellerName}</p>
+        {product.seller?.name ? (
+          <p className="mt-1 text-sm text-muted-foreground">by {product.seller.name}</p>
         ) : null}
 
-        {typeof product.rating === "number" ? (
+        {typeof product.rating === "number" && product.reviewsCount ? (
           <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
             <Stars rating={product.rating} />
             <span className="sr-only">Rated {product.rating} out of 5.</span>
             <span aria-hidden="true">
               {product.rating.toFixed(1)}
-              {typeof product.reviewsCount === "number"
-                ? ` (${product.reviewsCount.toLocaleString()})`
-                : ""}
+              {` (${product.reviewsCount.toLocaleString()})`}
             </span>
           </p>
         ) : null}
@@ -109,16 +134,19 @@ export function ProductCard({
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <p className="flex items-baseline gap-2">
             <span className="font-display text-xl font-extrabold tracking-tight">
-              {format.format(product.price)}
+              {format.format(effectivePrice)}
             </span>
-            {typeof product.originalPrice === "number" && product.originalPrice > product.price ? (
+            {hasDiscount ? (
               <span className="text-sm text-muted-foreground line-through">
-                {format.format(product.originalPrice)}
+                {format.format(product.price)}
               </span>
             ) : null}
           </p>
           <Button size="sm" variant="charcoal" asChild>
-            <Link href={href ?? "#"} aria-label={`View details for ${product.title}`}>
+            <Link
+              href={href ?? `/products/${product.slug}`}
+              aria-label={`View details for ${product.name}`}
+            >
               View
             </Link>
           </Button>

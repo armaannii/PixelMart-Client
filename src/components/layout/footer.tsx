@@ -5,15 +5,27 @@ import { Container } from "@/components/layout/container";
 const columns = [
   {
     heading: "Marketplace",
-    links: ["Browse products", "Categories", "New releases", "Best sellers"],
+    links: [
+      { label: "Explore products", href: "/explore" },
+      { label: "Trending", href: "/#trending" },
+      { label: "Featured creators", href: "/#creators" },
+      { label: "Recently added", href: "/#recent" },
+    ],
   },
   {
     heading: "Sellers",
-    links: ["Start selling", "Seller dashboard", "Payouts", "Seller handbook"],
+    links: [
+      { label: "Become a seller", href: "/#seller-cta" },
+      { label: "Create an account", href: "/signup" },
+      { label: "Sign in", href: "/login" },
+    ],
   },
   {
     heading: "Support",
-    links: ["Help center", "Contact us", "Refunds", "Terms and privacy"],
+    links: [
+      { label: "Help center", href: "/" },
+      { label: "How it works", href: "/#seller-cta" },
+    ],
   },
 ];
 
@@ -40,12 +52,12 @@ export function Footer() {
               <h2 className="text-sm font-semibold">{column.heading}</h2>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
-                  <li key={link}>
+                  <li key={link.label}>
                     <Link
-                      href="#"
+                      href={link.href}
                       className="rounded-sm text-sm text-charcoal-foreground/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
                     >
-                      {link}
+                      {link.label}
                     </Link>
                   </li>
                 ))}

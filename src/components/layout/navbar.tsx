@@ -12,9 +12,9 @@ import { signOut, useSession } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { label: "Marketplace", href: "#products" },
-  { label: "Categories", href: "#components" },
-  { label: "Sell on PixelMart", href: "#components" },
+  { label: "Marketplace", href: "/explore" },
+  { label: "Trending", href: "/#trending" },
+  { label: "Sell on PixelMart", href: "/#seller-cta" },
 ];
 
 export function Logo() {
