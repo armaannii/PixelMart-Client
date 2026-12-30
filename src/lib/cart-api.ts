@@ -14,11 +14,50 @@ export interface CartData {
   subtotal: number;
 }
 
+export interface OrderItemSummary {
+  productId: string;
+  title: string;
+  slug: string | null;
+  coverImageUrl: string | null;
+  categoryName: string | null;
+  sellerId: string;
+  sellerName: string | null;
+  unitPrice: number;
+  quantity: number;
+  lineTotal: number;
+}
+
+export interface OrderSummary {
+  id: string;
+  orderNumber: string;
+  status: string;
+  buyerName: string;
+  buyerEmail: string;
+  items: OrderItemSummary[];
+  subtotal: number;
+  discountTotal: number;
+  taxTotal: number;
+  grandTotal: number;
+  currency: string;
+  customerNote: string | null;
+  paidAt: string | null;
+  deliveredAt: string | null;
+  cancelledAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface InitiatePaymentResult {
+  redirectUrl: string | null;
+  transactionId: string;
+  orderId: string;
+}
+
 function apiBaseUrl(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1").replace(/\/+$/, "");
 }
 
-async function cartRequest(path: string, init?: RequestInit): Promise<CartData> {
+async function authorizedRequest<T>(path: string, init?: RequestInit): Promise<T> {
   const token = await fetchAccessToken();
   if (!token) {
     throw new Error("Your session has expired. Please sign in again.");
@@ -33,30 +72,48 @@ async function cartRequest(path: string, init?: RequestInit): Promise<CartData> 
     },
   });
 
-  let payload: { data?: CartData; message?: string } = {};
+  let payload: { data?: T; message?: string } = {};
   try {
     payload = await response.json();
   } catch {
-    // fall through to the status-based error below
+    // fall through to status-based error
   }
 
-  if (!response.ok || !payload.data) {
-    throw new Error(payload.message || "Cart request failed. Please try again.");
+  if (!response.ok || payload.data === undefined) {
+    throw new Error(payload.message || "Request failed. Please try again.");
   }
   return payload.data;
 }
 
 export function fetchCart(): Promise<CartData> {
-  return cartRequest("/cart");
+  return authorizedRequest<CartData>("/cart");
 }
 
 export function addToCart(productId: string): Promise<CartData> {
-  return cartRequest("/cart/items", {
+  return authorizedRequest<CartData>("/cart/items", {
     method: "POST",
     body: JSON.stringify({ productId }),
   });
 }
 
 export function removeFromCart(productId: string): Promise<CartData> {
-  return cartRequest(`/cart/items/${productId}`, { method: "DELETE" });
+  return authorizedRequest<CartData>(`/cart/items/${productId}`, { method: "DELETE" });
+}
+
+export function createCheckoutOrder(customerNote?: string): Promise<OrderSummary> {
+  return authorizedRequest<OrderSummary>("/orders/checkout", {
+    method: "POST",
+    body: JSON.stringify(customerNote?.trim() ? { customerNote: customerNote.trim() } : {}),
+  });
+}
+
+export function initiateOrderPayment(orderId: string): Promise<InitiatePaymentResult> {
+  return authorizedRequest<InitiatePaymentResult>("/payments/initiate", {
+    method: "POST",
+    body: JSON.stringify({ orderId }),
+  });
+}
+
+export function fetchMyOrder(id: string): Promise<OrderSummary> {
+  return authorizedRequest<OrderSummary>(`/orders/me/${id}`);
 }

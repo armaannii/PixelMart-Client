@@ -15,7 +15,7 @@ import { useSession } from "@/lib/auth-client";
 import { fetchCart, removeFromCart, type CartData } from "@/lib/cart-api";
 
 function formatPrice(value: number): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "BDT" }).format(value);
 }
 
 export default function CartPage() {
@@ -169,11 +169,13 @@ export default function CartPage() {
                 </dd>
               </div>
             </dl>
-            <Button className="mt-6 h-12 w-full" disabled>
-              Checkout <ArrowRight aria-hidden="true" />
+            <Button className="mt-6 h-12 w-full" asChild>
+              <Link href="/checkout">
+                Checkout <ArrowRight aria-hidden="true" />
+              </Link>
             </Button>
             <p className="mt-3 text-center text-xs text-muted-foreground">
-              Checkout opens in the next stage — your cart is saved to your account.
+              Secure payment via SSLCommerz. Prices are always confirmed server-side.
             </p>
           </aside>
         </div>
