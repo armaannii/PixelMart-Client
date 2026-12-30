@@ -26,6 +26,8 @@ export interface ProductCardData {
   reviewsCount?: number;
   totalSales?: number;
   isFeatured?: boolean;
+  /** Only present on seller/admin responses. */
+  rejectionReason?: string | null;
   digitalFile?: {
     storageKey?: string;
     fileName?: string | null;
