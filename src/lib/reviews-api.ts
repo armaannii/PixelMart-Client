@@ -47,6 +47,11 @@ async function authorizedRequest<T>(path: string, init?: RequestInit): Promise<T
   return payload.data;
 }
 
+export function fetchMyReviews(productId?: string): Promise<ReviewSummary[]> {
+  const query = productId ? `?productId=${productId}` : "";
+  return authorizedRequest<ReviewSummary[]>(`/reviews/me${query}`);
+}
+
 export function fetchReviewEligibility(productId: string): Promise<ReviewEligibility> {
   return authorizedRequest<ReviewEligibility>(`/reviews/me/product/${productId}`);
 }

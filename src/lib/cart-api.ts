@@ -138,6 +138,21 @@ export function fetchMyOrders(page = 1, limit = 10): Promise<PaginatedResult<Ord
   return authorizedRequest<PaginatedResult<OrderSummary>>(`/orders/me?page=${page}&limit=${limit}`);
 }
 
-export function fetchMyOrder(id: string): Promise<OrderSummary> {
-  return authorizedRequest<OrderSummary>(`/orders/me/${id}`);
+export interface OrderDetail extends OrderSummary {
+  paymentTransactions: Array<{
+    provider: string;
+    transactionId: string;
+    gatewayReference: string | null;
+    status: string;
+    amount: number;
+    currency: string;
+    failureReason: string | null;
+    initiatedAt: string;
+    completedAt: string | null;
+  }>;
+  downloadEvents: Array<{ productId: string; downloadedAt: string }>;
+}
+
+export function fetchMyOrder(id: string): Promise<OrderDetail> {
+  return authorizedRequest<OrderDetail>(`/orders/me/${id}`);
 }
