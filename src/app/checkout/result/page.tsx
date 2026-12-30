@@ -48,7 +48,8 @@ function ResultContent() {
     if (!order) return;
     setPaying(true);
     try {
-      const payment = await initiateOrderPayment(order.id);
+      const provider = searchParams.get("provider") === "stripe" ? "stripe" : "sslcommerz";
+      const payment = await initiateOrderPayment(order.id, provider);
       if (payment.redirectUrl) {
         window.location.assign(payment.redirectUrl);
         return;

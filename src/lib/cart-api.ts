@@ -51,6 +51,14 @@ export interface InitiatePaymentResult {
   redirectUrl: string | null;
   transactionId: string;
   orderId: string;
+  provider?: string;
+}
+
+export type PaymentProvider = "sslcommerz" | "stripe";
+
+export interface PaymentMethodAvailability {
+  provider: PaymentProvider;
+  available: boolean;
 }
 
 function apiBaseUrl(): string {
@@ -107,11 +115,22 @@ export function createCheckoutOrder(customerNote?: string): Promise<OrderSummary
   });
 }
 
-export function initiateOrderPayment(orderId: string): Promise<InitiatePaymentResult> {
+export function initiateOrderPayment(
+  orderId: string,
+  provider: PaymentProvider = "sslcommerz",
+): Promise<InitiatePaymentResult> {
   return authorizedRequest<InitiatePaymentResult>("/payments/initiate", {
     method: "POST",
-    body: JSON.stringify({ orderId }),
+    body: JSON.stringify({ orderId, provider }),
   });
+}
+
+/** Public gateway availability (no secrets involved). */
+export async function fetchPaymentMethods(): Promise<PaymentMethodAvailability[]> {
+  const response = await fetch(`${apiBaseUrl()}/payments/methods`, { cache: "no-store" });
+  if (!response.ok) return [];
+  const payload = (await response.json()) as { data?: PaymentMethodAvailability[] };
+  return payload.data ?? [];
 }
 
 export function fetchMyOrder(id: string): Promise<OrderSummary> {

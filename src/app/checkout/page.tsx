@@ -18,9 +18,11 @@ import { useSession } from "@/lib/auth-client";
 import {
   createCheckoutOrder,
   fetchCart,
+  fetchPaymentMethods,
   initiateOrderPayment,
   type CartData,
   type OrderSummary,
+  type PaymentProvider,
 } from "@/lib/cart-api";
 
 function formatPrice(value: number): string {
@@ -37,6 +39,11 @@ export default function CheckoutPage() {
   const [placing, setPlacing] = useState(false);
   const [formError, setFormError] = useState<string | undefined>();
   const [pendingOrder, setPendingOrder] = useState<OrderSummary | null>(null);
+  const [provider, setProvider] = useState<PaymentProvider>("sslcommerz");
+  const [availableProviders, setAvailableProviders] = useState<Record<PaymentProvider, boolean>>({
+    sslcommerz: true,
+    stripe: false,
+  });
 
   const loadCart = useCallback(async () => {
     setLoading(true);
@@ -60,6 +67,27 @@ export default function CheckoutPage() {
     }
   }, [loadCart, router, session?.user, sessionPending]);
 
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const methods = await fetchPaymentMethods();
+      if (cancelled || methods.length === 0) return;
+      const availability = Object.fromEntries(
+        methods.map((method) => [method.provider, method.available]),
+      ) as Partial<Record<PaymentProvider, boolean>>;
+      setAvailableProviders({
+        sslcommerz: availability.sslcommerz ?? false,
+        stripe: availability.stripe ?? false,
+      });
+      if (!availability.sslcommerz && availability.stripe) {
+        setProvider("stripe");
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   async function handlePlaceOrder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPlacing(true);
@@ -68,7 +96,7 @@ export default function CheckoutPage() {
     try {
       const order = pendingOrder ?? (await createCheckoutOrder(note));
       setPendingOrder(order);
-      const payment = await initiateOrderPayment(order.id);
+      const payment = await initiateOrderPayment(order.id, provider);
 
       if (payment.redirectUrl) {
         window.location.assign(payment.redirectUrl);
@@ -208,6 +236,61 @@ export default function CheckoutPage() {
                 onChange={(event) => setNote(event.target.value)}
               />
             </div>
+          </section>
+
+          <section className="rounded-lg border border-border bg-card p-6 shadow-card">
+            <fieldset>
+              <legend className="font-display text-lg font-bold tracking-tight">
+                Payment method
+              </legend>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <label
+                  className={`flex cursor-pointer items-start gap-3 rounded-md border p-4 transition-colors ${
+                    provider === "sslcommerz" ? "border-primary bg-accent/60" : "border-border"
+                  } ${availableProviders.sslcommerz ? "" : "cursor-not-allowed opacity-50"}`}
+                >
+                  <input
+                    type="radio"
+                    name="payment-provider"
+                    value="sslcommerz"
+                    checked={provider === "sslcommerz"}
+                    disabled={!availableProviders.sslcommerz || placing}
+                    onChange={() => setProvider("sslcommerz")}
+                    className="mt-1 accent-primary"
+                  />
+                  <span>
+                    <span className="block font-display font-bold">SSLCommerz</span>
+                    <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">
+                      Bangladeshi cards, bKash, Nagad, Rocket and more — charged in BDT.
+                    </span>
+                  </span>
+                </label>
+                <label
+                  className={`flex cursor-pointer items-start gap-3 rounded-md border p-4 transition-colors ${
+                    provider === "stripe" ? "border-primary bg-accent/60" : "border-border"
+                  } ${availableProviders.stripe ? "" : "cursor-not-allowed opacity-50"}`}
+                >
+                  <input
+                    type="radio"
+                    name="payment-provider"
+                    value="stripe"
+                    checked={provider === "stripe"}
+                    disabled={!availableProviders.stripe || placing}
+                    onChange={() => setProvider("stripe")}
+                    className="mt-1 accent-primary"
+                  />
+                  <span>
+                    <span className="block font-display font-bold">Stripe</span>
+                    <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">
+                      International cards via Stripe Checkout
+                      {availableProviders.stripe
+                        ? " (converted at the configured rate)."
+                        : " — not configured."}
+                    </span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
           </section>
 
           <FormError message={formError} />
