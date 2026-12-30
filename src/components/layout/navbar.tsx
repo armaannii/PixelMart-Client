@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { label: "Marketplace", href: "/explore" },
   { label: "Trending", href: "/#trending" },
-  { label: "Sell on PixelMart", href: "/#seller-cta" },
+  { label: "Sell on PixelMart", href: "/sell" },
 ];
 
 export function Logo() {

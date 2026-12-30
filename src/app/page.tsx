@@ -207,7 +207,7 @@ export default function HomePage() {
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Button size="lg" asChild>
-                    <Link href="/signup">Create your account</Link>
+                    <Link href="/sell">Apply to become a seller</Link>
                   </Button>
                   <Button
                     size="lg"
@@ -215,7 +215,7 @@ export default function HomePage() {
                     className="border-white/25 bg-transparent text-charcoal-foreground hover:bg-white/10 hover:text-white"
                     asChild
                   >
-                    <Link href="/login">I already have an account</Link>
+                    <Link href="/dashboard/seller">Seller dashboard</Link>
                   </Button>
                 </div>
               </div>

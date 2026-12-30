@@ -15,7 +15,8 @@ const columns = [
   {
     heading: "Sellers",
     links: [
-      { label: "Become a seller", href: "/#seller-cta" },
+      { label: "Become a seller", href: "/sell" },
+      { label: "Seller dashboard", href: "/dashboard/seller" },
       { label: "Create an account", href: "/signup" },
       { label: "Sign in", href: "/login" },
     ],
