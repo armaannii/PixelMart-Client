@@ -1,4 +1,5 @@
 "use client";
+import { formatPrice } from "@/lib/format";
 
 import { Scale, Star, Trophy, X } from "lucide-react";
 import Link from "next/link";
@@ -18,10 +19,6 @@ import { useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type { ProductCardData } from "@/components/product/product-card";
-
-function formatPrice(value: number): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
-}
 
 function effectivePrice(product: ProductCardData): number {
   return product.discountPrice ?? product.effectivePrice ?? product.price;

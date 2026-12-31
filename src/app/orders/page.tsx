@@ -1,4 +1,5 @@
 "use client";
+import { formatPrice } from "@/lib/format";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -15,10 +16,6 @@ import { useSession } from "@/lib/auth-client";
 import { fetchMyOrders, type OrderSummary } from "@/lib/cart-api";
 import type { PaginatedResult } from "@/lib/server-api";
 import { cn } from "@/lib/utils";
-
-function formatPrice(value: number, currency: string): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(value);
-}
 
 const statusStyles: Record<string, string> = {
   paid: "border-transparent bg-accent text-accent-foreground",

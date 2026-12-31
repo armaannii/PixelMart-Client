@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/format";
 import Link from "next/link";
 
 import { SearchBar } from "@/components/home/search-bar";
@@ -6,10 +7,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { fetchApiData, type ProductList } from "@/lib/server-api";
-
-function formatPrice(value: number): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
-}
 
 export async function Hero() {
   const [products, categories] = await Promise.all([

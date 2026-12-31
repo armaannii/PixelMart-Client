@@ -1,38 +1,6 @@
-import { fetchAccessToken } from "@/lib/auth-client";
+import { apiBaseUrl, authorizedRequest } from "@/lib/api-client";
 import type { ProductCardData } from "@/components/product/product-card";
 import type { PaginatedResult } from "@/lib/server-api";
-
-function apiBaseUrl(): string {
-  return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1").replace(/\/+$/, "");
-}
-
-async function authorizedRequest<T>(path: string, init?: RequestInit): Promise<T> {
-  const token = await fetchAccessToken();
-  if (!token) {
-    throw new Error("Your session has expired. Please sign in again.");
-  }
-
-  const response = await fetch(`${apiBaseUrl()}${path}`, {
-    ...init,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      ...(init?.body ? { "content-type": "application/json" } : {}),
-      ...init?.headers,
-    },
-  });
-
-  let payload: { data?: T; message?: string } = {};
-  try {
-    payload = await response.json();
-  } catch {
-    // fall through to status-based error
-  }
-
-  if (!response.ok || payload.data === undefined) {
-    throw new Error(payload.message || "Request failed. Please try again.");
-  }
-  return payload.data;
-}
 
 async function publicRequest<T>(path: string): Promise<T> {
   const response = await fetch(`${apiBaseUrl()}${path}`, { cache: "no-store" });
@@ -98,10 +66,6 @@ export interface NotificationsData {
 
 export function fetchNotifications(limit = 10): Promise<NotificationsData> {
   return authorizedRequest<NotificationsData>(`/notifications/me?limit=${limit}`);
-}
-
-export function markNotificationRead(id: string): Promise<unknown> {
-  return authorizedRequest<unknown>(`/notifications/me/${id}/read`, { method: "PATCH" });
 }
 
 export function markAllNotificationsRead(): Promise<unknown> {

@@ -1,4 +1,5 @@
 import type { ProductCardData } from "@/components/product/product-card";
+import { apiBaseUrl } from "@/lib/api-client";
 
 export interface ProductRecommendation {
   product: ProductCardData;
@@ -8,10 +9,6 @@ export interface ProductRecommendation {
 export interface RecommendationResponse {
   query: string;
   recommendations: ProductRecommendation[];
-}
-
-function apiBaseUrl(): string {
-  return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1").replace(/\/+$/, "");
 }
 
 export async function fetchAiRecommendations(

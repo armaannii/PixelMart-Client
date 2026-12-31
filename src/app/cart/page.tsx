@@ -1,4 +1,5 @@
 "use client";
+import { formatPrice } from "@/lib/format";
 
 import { ArrowRight, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -13,10 +14,6 @@ import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/lib/auth-client";
 import { fetchCart, removeFromCart, type CartData } from "@/lib/cart-api";
-
-function formatPrice(value: number): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "BDT" }).format(value);
-}
 
 export default function CartPage() {
   const router = useRouter();
@@ -165,7 +162,7 @@ export default function CartPage() {
               <div className="flex justify-between border-t border-border pt-3">
                 <dt className="font-medium">Subtotal</dt>
                 <dd className="font-display text-xl font-extrabold">
-                  {formatPrice(cart.subtotal)}
+                  {formatPrice(cart.subtotal, "BDT")}
                 </dd>
               </div>
             </dl>

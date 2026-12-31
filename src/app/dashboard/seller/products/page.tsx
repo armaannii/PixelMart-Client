@@ -1,4 +1,5 @@
 "use client";
+import { formatPrice } from "@/lib/format";
 
 import { CircleAlert, Pencil, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -25,10 +26,6 @@ const statusStyles: Record<string, string> = {
   Rejected: "border-transparent bg-destructive/10 text-destructive",
   Archived: "border-transparent bg-muted text-muted-foreground",
 };
-
-function formatPrice(value: number): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
-}
 
 export default function MyProductsPage() {
   const [result, setResult] = useState<PaginatedResult<ProductCardData> | null>(null);

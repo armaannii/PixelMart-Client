@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/format";
 import { BadgeCheck, Download, FileArchive, ShieldCheck, Star, Tag } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -17,10 +18,6 @@ import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
-
-function formatPrice(value: number): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
-}
 
 function formatFileSize(bytes?: number | null): string | null {
   if (typeof bytes !== "number") return null;

@@ -1,4 +1,5 @@
 "use client";
+import { formatPrice } from "@/lib/format";
 
 import { ChevronDown, CreditCard } from "lucide-react";
 import Link from "next/link";
@@ -14,10 +15,6 @@ import { Button } from "@/components/ui/button";
 import { fetchMyOrder, fetchMyOrders, type OrderDetail, type OrderSummary } from "@/lib/cart-api";
 import type { PaginatedResult } from "@/lib/server-api";
 import { cn } from "@/lib/utils";
-
-function formatPrice(value: number, currency: string): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(value);
-}
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(value));

@@ -1,4 +1,5 @@
 "use client";
+import { formatPrice } from "@/lib/format";
 
 import { ArrowLeft, LockKeyhole } from "lucide-react";
 import Link from "next/link";
@@ -23,10 +24,6 @@ import {
   type CartData,
   type OrderSummary,
 } from "@/lib/cart-api";
-
-function formatPrice(value: number): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "BDT" }).format(value);
-}
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -258,21 +255,23 @@ export default function CheckoutPage() {
           <dl className="mt-4 space-y-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Subtotal</dt>
-              <dd className="font-semibold">{formatPrice(regularSubtotal)}</dd>
+              <dd className="font-semibold">{formatPrice(regularSubtotal, "BDT")}</dd>
             </div>
             {discountTotal > 0 ? (
               <div className="flex justify-between text-accent-foreground">
                 <dt>Discount</dt>
-                <dd className="font-semibold">−{formatPrice(discountTotal)}</dd>
+                <dd className="font-semibold">−{formatPrice(discountTotal, "BDT")}</dd>
               </div>
             ) : null}
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Tax</dt>
-              <dd className="font-semibold">{formatPrice(0)}</dd>
+              <dd className="font-semibold">{formatPrice(0, "BDT")}</dd>
             </div>
             <div className="flex justify-between border-t border-border pt-3">
               <dt className="font-medium">Total to pay</dt>
-              <dd className="font-display text-2xl font-extrabold">{formatPrice(cart.subtotal)}</dd>
+              <dd className="font-display text-2xl font-extrabold">
+                {formatPrice(cart.subtotal, "BDT")}
+              </dd>
             </div>
           </dl>
           <Button

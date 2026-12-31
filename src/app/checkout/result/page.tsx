@@ -1,4 +1,5 @@
 "use client";
+import { formatPrice } from "@/lib/format";
 
 import { BadgeCheck, CircleAlert, Clock, LockKeyhole, XCircle } from "lucide-react";
 import Link from "next/link";
@@ -11,10 +12,6 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSession } from "@/lib/auth-client";
 import { fetchMyOrder, initiateOrderPayment, type OrderSummary } from "@/lib/cart-api";
-
-function formatPrice(value: number): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "BDT" }).format(value);
-}
 
 function ResultContent() {
   const searchParams = useSearchParams();
@@ -112,7 +109,7 @@ function ResultContent() {
         {orderNumberParam || order?.orderNumber ? (
           <p className="mt-4 text-sm font-semibold">
             Order {order?.orderNumber ?? orderNumberParam}
-            {order ? ` · ${formatPrice(order.grandTotal)}` : ""}
+            {order ? ` · ${formatPrice(order.grandTotal, "BDT")}` : ""}
           </p>
         ) : null}
 
@@ -129,7 +126,9 @@ function ResultContent() {
                   {item.sellerName ? `${item.sellerName} — ` : ""}
                   {item.title}
                 </span>
-                <span className="whitespace-nowrap font-medium">{formatPrice(item.lineTotal)}</span>
+                <span className="whitespace-nowrap font-medium">
+                  {formatPrice(item.lineTotal, "BDT")}
+                </span>
               </li>
             ))}
           </ul>
