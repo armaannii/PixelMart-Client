@@ -140,7 +140,7 @@ export function ProductCard({
           </p>
         ) : null}
 
-        <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+        <div className="mt-auto  items-end justify-between gap-3 pt-5">
           <p className="flex items-baseline gap-2">
             <span className="font-display text-xl font-extrabold tracking-tight">
               {formatPrice(effectivePrice, currencyCode)}
