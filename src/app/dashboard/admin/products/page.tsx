@@ -1,4 +1,5 @@
 "use client";
+import { formatNumber } from "@/lib/format";
 
 import { Archive, Check, CircleAlert, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
@@ -200,7 +201,7 @@ export default function AdminProductsPage() {
                           ? product.category.name
                           : ""}
                         {product.seller?.name ? ` · by ${product.seller.name}` : ""}
-                        {` · ${(product.totalSales ?? 0).toLocaleString()} sales`}
+                        {` · ${formatNumber(product.totalSales ?? 0)} sales`}
                       </p>
                     </div>
                   </div>

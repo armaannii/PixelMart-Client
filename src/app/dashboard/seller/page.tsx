@@ -1,4 +1,5 @@
 "use client";
+import { formatNumber } from "@/lib/format";
 
 import { Clock, Package, Star, TrendingUp, Wallet } from "lucide-react";
 import Link from "next/link";
@@ -97,7 +98,7 @@ export default function SellerOverviewPage() {
     {
       icon: TrendingUp,
       label: "Units sold",
-      value: overview.salesCount.toLocaleString(),
+      value: formatNumber(overview.salesCount),
       hint: "Verified paid orders",
     },
     {
@@ -110,7 +111,7 @@ export default function SellerOverviewPage() {
       icon: Star,
       label: "Average rating",
       value: overview.averageRating ? overview.averageRating.toFixed(1) : "—",
-      hint: `${overview.reviewsCount.toLocaleString()} reviews`,
+      hint: `${formatNumber(overview.reviewsCount)} reviews`,
     },
   ];
 
@@ -221,7 +222,7 @@ export default function SellerOverviewPage() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{product.name ?? "Product"}</p>
                   <p className="text-sm text-muted-foreground">
-                    {product.unitsSold.toLocaleString()} sold · {formatMoney(product.gross)} gross
+                    {formatNumber(product.unitsSold)} sold · {formatMoney(product.gross)} gross
                   </p>
                 </div>
                 <p className="font-display text-lg font-extrabold text-primary">

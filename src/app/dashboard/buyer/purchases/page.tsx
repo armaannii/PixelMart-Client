@@ -1,4 +1,5 @@
 "use client";
+import { formatDate } from "@/lib/format";
 import { formatPrice } from "@/lib/format";
 
 import { ChevronDown, CreditCard } from "lucide-react";
@@ -15,10 +16,6 @@ import { Button } from "@/components/ui/button";
 import { fetchMyOrder, fetchMyOrders, type OrderDetail, type OrderSummary } from "@/lib/cart-api";
 import type { PaginatedResult } from "@/lib/server-api";
 import { cn } from "@/lib/utils";
-
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(value));
-}
 
 const orderStatusStyles: Record<string, string> = {
   paid: "border-transparent bg-accent text-accent-foreground",

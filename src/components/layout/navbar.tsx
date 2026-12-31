@@ -1,4 +1,5 @@
 "use client";
+import { getInitials } from "@/lib/format";
 
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
@@ -34,15 +35,6 @@ export function Logo() {
       PixelMart
     </Link>
   );
-}
-
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
 }
 
 export function Navbar() {
@@ -109,7 +101,7 @@ export function Navbar() {
                   aria-hidden="true"
                   className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-accent font-display text-xs font-bold text-accent-foreground"
                 >
-                  {initials(user.name)}
+                  {getInitials(user.name)}
                 </span>
                 <span className="truncate">{user.name}</span>
               </span>

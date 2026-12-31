@@ -1,3 +1,4 @@
+import { formatNumber, getInitials } from "@/lib/format";
 import { BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -10,15 +11,6 @@ import { SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fetchApiData, type FeaturedCreator } from "@/lib/server-api";
-
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-}
 
 function CreatorsSkeleton() {
   return (
@@ -87,7 +79,7 @@ async function CreatorsContent() {
               aria-hidden="true"
               className="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-accent font-display text-xl font-extrabold text-accent-foreground"
             >
-              {initials(creator.name)}
+              {getInitials(creator.name)}
             </span>
           )}
           <h3 className="mt-4 flex items-center justify-center gap-1.5 font-display text-lg font-bold tracking-tight">
@@ -108,7 +100,7 @@ async function CreatorsContent() {
             {`${creator.publishedCount} published ${creator.publishedCount === 1 ? "product" : "products"}`}
           </p>
           <p className="text-xs text-muted-foreground">
-            {creator.totalSales.toLocaleString()} total sales
+            {formatNumber(creator.totalSales)} total sales
           </p>
         </li>
       ))}

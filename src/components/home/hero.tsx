@@ -1,4 +1,4 @@
-import { formatPrice } from "@/lib/format";
+import { formatNumber, formatPrice } from "@/lib/format";
 import Link from "next/link";
 
 import { SearchBar } from "@/components/home/search-bar";
@@ -102,7 +102,7 @@ export async function Hero() {
                     <p className="truncate font-display text-base font-bold">{showcase[2].name}</p>
                     <p className="truncate text-sm text-charcoal-foreground/70">
                       {typeof showcase[2].totalSales === "number"
-                        ? `${showcase[2].totalSales.toLocaleString()} sales and counting`
+                        ? `${formatNumber(showcase[2].totalSales)} sales and counting`
                         : "Loved by buyers"}
                     </p>
                   </div>

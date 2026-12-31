@@ -1,4 +1,5 @@
 "use client";
+import { formatDate } from "@/lib/format";
 import { formatPrice } from "@/lib/format";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
@@ -15,10 +16,6 @@ import { Select } from "@/components/ui/select";
 import { fetchAdminPayments, type AdminPayment } from "@/lib/admin-api";
 import type { PaginatedResult } from "@/lib/server-api";
 import { cn } from "@/lib/utils";
-
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(value));
-}
 
 const txnStatusStyles: Record<string, string> = {
   success: "border-transparent bg-accent text-accent-foreground",

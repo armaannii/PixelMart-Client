@@ -1,4 +1,5 @@
 "use client";
+import { formatNumber } from "@/lib/format";
 
 import { BadgeCheck, Star } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
@@ -100,7 +101,7 @@ export default function SellerReviewsPage() {
                 <Stars rating={Math.round(data.summary.averageRating)} />
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
-                {data.summary.totalReviews.toLocaleString()} reviews
+                {formatNumber(data.summary.totalReviews)} reviews
               </p>
             </div>
             <ul className="space-y-2 self-center" aria-label="Rating distribution">

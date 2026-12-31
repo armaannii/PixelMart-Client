@@ -1,5 +1,5 @@
 "use client";
-import { formatPrice } from "@/lib/format";
+import { formatNumber, formatPrice } from "@/lib/format";
 
 import { CircleAlert, Pencil, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -202,7 +202,7 @@ export default function MyProductsPage() {
                         product.effectivePrice ?? product.discountPrice ?? product.price,
                       )}
                       {" · "}
-                      {(product.totalSales ?? 0).toLocaleString()} sales
+                      {formatNumber(product.totalSales ?? 0)} sales
                       {product.rating ? ` · ${product.rating.toFixed(1)} rating` : ""}
                     </p>
                     {product.status === "Rejected" && product.rejectionReason ? (

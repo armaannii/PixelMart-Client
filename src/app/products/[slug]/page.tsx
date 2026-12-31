@@ -1,4 +1,4 @@
-import { formatPrice } from "@/lib/format";
+import { formatFileSize, formatNumber, formatPrice, getInitials } from "@/lib/format";
 import { BadgeCheck, Download, FileArchive, ShieldCheck, Star, Tag } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,22 +18,6 @@ import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
-
-function formatFileSize(bytes?: number | null): string | null {
-  if (typeof bytes !== "number") return null;
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-}
 
 function Stars({ rating }: { rating: number }) {
   const filled = Math.round(Math.min(5, Math.max(0, rating)));
@@ -239,12 +223,10 @@ export default async function ProductDetailsPage({
                 <span className="sr-only">Rated {product.rating} out of 5</span>
                 <span aria-hidden="true">
                   {product.rating.toFixed(1)}
-                  {product.reviewsCount
-                    ? ` (${product.reviewsCount.toLocaleString()} reviews)`
-                    : ""}
+                  {product.reviewsCount ? ` (${formatNumber(product.reviewsCount)} reviews)` : ""}
                 </span>
                 {typeof product.totalSales === "number" ? (
-                  <span aria-hidden="true">· {product.totalSales.toLocaleString()} sales</span>
+                  <span aria-hidden="true">· {formatNumber(product.totalSales)} sales</span>
                 ) : null}
               </p>
             ) : null}
@@ -344,7 +326,7 @@ export default async function ProductDetailsPage({
                       aria-hidden="true"
                       className="inline-flex size-12 items-center justify-center rounded-full bg-accent font-display text-base font-extrabold text-accent-foreground"
                     >
-                      {seller.name ? initials(seller.name) : "?"}
+                      {seller.name ? getInitials(seller.name) : "?"}
                     </span>
                   )}
                   <div className="min-w-0">
@@ -361,7 +343,7 @@ export default async function ProductDetailsPage({
                       {seller.publishedCount} published{" "}
                       {seller.publishedCount === 1 ? "product" : "products"}
                       {" · "}
-                      {seller.totalSales.toLocaleString()} sales
+                      {formatNumber(seller.totalSales)} sales
                     </p>
                   </div>
                 </div>

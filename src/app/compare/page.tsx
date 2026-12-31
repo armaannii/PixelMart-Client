@@ -1,5 +1,5 @@
 "use client";
-import { formatPrice } from "@/lib/format";
+import { formatNumber, formatPrice } from "@/lib/format";
 
 import { Scale, Star, Trophy, X } from "lucide-react";
 import Link from "next/link";
@@ -107,7 +107,7 @@ export default function ComparePage() {
         </span>
       ),
     },
-    { label: "Total sales", render: (p) => `${(p.totalSales ?? 0).toLocaleString()}` },
+    { label: "Total sales", render: (p) => `${formatNumber(p.totalSales ?? 0)}` },
     {
       label: "Category",
       render: (p) => (typeof p.category === "object" && p.category?.name ? p.category.name : "—"),

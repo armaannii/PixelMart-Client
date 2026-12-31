@@ -1,4 +1,5 @@
 "use client";
+import { formatNumber } from "@/lib/format";
 
 import { useCallback, useEffect, useState } from "react";
 
@@ -92,7 +93,7 @@ export default function EarningsPage() {
     {
       label: "Net earnings",
       value: formatMoney(overview.earnings.net),
-      hint: `${overview.salesCount.toLocaleString()} units sold`,
+      hint: `${formatNumber(overview.salesCount)} units sold`,
     },
   ];
 

@@ -1,4 +1,5 @@
 "use client";
+import { formatDate } from "@/lib/format";
 
 import { Download, Package, ShoppingBag, Star, Wallet } from "lucide-react";
 import Link from "next/link";
@@ -16,10 +17,6 @@ import { cn } from "@/lib/utils";
 
 function formatMoney(value: number): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "BDT" }).format(value);
-}
-
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(value));
 }
 
 const orderStatusStyles: Record<string, string> = {

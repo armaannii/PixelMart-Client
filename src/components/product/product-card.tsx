@@ -1,3 +1,4 @@
+import { formatNumber } from "@/lib/format";
 import { BadgeCheck, ImageOff, Star } from "lucide-react";
 import Link from "next/link";
 
@@ -156,7 +157,7 @@ export function ProductCard({
             <span className="sr-only">Rated {product.rating} out of 5.</span>
             <span aria-hidden="true">
               {product.rating.toFixed(1)}
-              {` (${product.reviewsCount.toLocaleString()})`}
+              {` (${formatNumber(product.reviewsCount)})`}
             </span>
           </p>
         ) : null}

@@ -1,4 +1,5 @@
 "use client";
+import { formatDate } from "@/lib/format";
 
 import { BadgeCheck, Clock, CircleAlert, Store } from "lucide-react";
 import Link from "next/link";
@@ -25,10 +26,6 @@ import {
 } from "@/lib/seller-applications-api";
 
 const DESCRIPTION_MIN = 20;
-
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(value));
-}
 
 export default function BecomeSellerPage() {
   const router = useRouter();

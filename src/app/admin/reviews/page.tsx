@@ -1,4 +1,5 @@
 "use client";
+import { formatDate } from "@/lib/format";
 
 import { ShieldAlert, Star } from "lucide-react";
 import Link from "next/link";
@@ -27,10 +28,6 @@ import {
 import { fetchCurrentUser } from "@/lib/seller-applications-api";
 import type { PaginatedResult } from "@/lib/server-api";
 import { cn } from "@/lib/utils";
-
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(value));
-}
 
 export default function AdminReviewsPage() {
   const router = useRouter();
