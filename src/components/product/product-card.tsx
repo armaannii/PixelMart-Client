@@ -151,7 +151,7 @@ export function ProductCard({
               </span>
             ) : null}
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 mt-2">
             {showCompareButton ? (
               <CompareToggleButton productId={product.id} productName={product.name} />
             ) : null}
