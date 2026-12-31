@@ -1,16 +1,18 @@
 "use client";
 import { getInitials } from "@/lib/format";
 
+import { ShoppingCart } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { toast } from "@/components/feedback/toaster";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { signOut, useSession } from "@/lib/auth-client";
+import { fetchCart } from "@/lib/cart-api";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -33,6 +35,43 @@ export function Logo() {
         className="inline-block size-2.5 translate-y-[-1px] rounded-[3px] bg-coral"
       />
       PixelMart
+    </Link>
+  );
+}
+
+/** Cart shortcut with the live item count for signed-in users. */
+function CartLink({ userId }: { userId: string }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchCart()
+      .then((cart) => {
+        if (!cancelled) {
+          setCount(cart.items.reduce((sum, item) => sum + item.quantity, 0));
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  return (
+    <Link
+      href="/cart"
+      aria-label={count > 0 ? `Cart, ${count} item${count === 1 ? "" : "s"}` : "Cart"}
+      className="relative inline-flex size-10 items-center justify-center rounded-md text-foreground/80 transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <ShoppingCart className="size-5" aria-hidden="true" />
+      {count > 0 ? (
+        <span
+          aria-hidden="true"
+          className="absolute -right-0.5 -top-0.5 inline-flex min-w-5 items-center justify-center rounded-full bg-coral px-1 py-0.5 text-[10px] font-bold leading-none text-white"
+        >
+          {count > 9 ? "9+" : count}
+        </span>
+      ) : null}
     </Link>
   );
 }
@@ -95,6 +134,7 @@ export function Navbar() {
             </>
           ) : user ? (
             <>
+              <CartLink userId={user.id} />
               <NotificationBell />
               <span className="flex max-w-44 items-center gap-2 text-sm font-medium text-foreground/80">
                 <span
@@ -127,6 +167,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
+          {user ? <CartLink userId={user.id} /> : null}
           <NotificationBell />
           <Button
             variant="ghost"
