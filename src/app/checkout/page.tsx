@@ -22,7 +22,6 @@ import {
   initiateOrderPayment,
   type CartData,
   type OrderSummary,
-  type PaymentProvider,
 } from "@/lib/cart-api";
 
 function formatPrice(value: number): string {
@@ -39,11 +38,7 @@ export default function CheckoutPage() {
   const [placing, setPlacing] = useState(false);
   const [formError, setFormError] = useState<string | undefined>();
   const [pendingOrder, setPendingOrder] = useState<OrderSummary | null>(null);
-  const [provider, setProvider] = useState<PaymentProvider>("sslcommerz");
-  const [availableProviders, setAvailableProviders] = useState<Record<PaymentProvider, boolean>>({
-    sslcommerz: true,
-    stripe: false,
-  });
+  const [stripeAvailable, setStripeAvailable] = useState(false);
 
   const loadCart = useCallback(async () => {
     setLoading(true);
@@ -71,17 +66,10 @@ export default function CheckoutPage() {
     let cancelled = false;
     (async () => {
       const methods = await fetchPaymentMethods();
-      if (cancelled || methods.length === 0) return;
-      const availability = Object.fromEntries(
-        methods.map((method) => [method.provider, method.available]),
-      ) as Partial<Record<PaymentProvider, boolean>>;
-      setAvailableProviders({
-        sslcommerz: availability.sslcommerz ?? false,
-        stripe: availability.stripe ?? false,
-      });
-      if (!availability.sslcommerz && availability.stripe) {
-        setProvider("stripe");
-      }
+      if (cancelled) return;
+      setStripeAvailable(
+        methods.find((method) => method.provider === "stripe")?.available ?? false,
+      );
     })();
     return () => {
       cancelled = true;
@@ -96,7 +84,7 @@ export default function CheckoutPage() {
     try {
       const order = pendingOrder ?? (await createCheckoutOrder(note));
       setPendingOrder(order);
-      const payment = await initiateOrderPayment(order.id, provider);
+      const payment = await initiateOrderPayment(order.id);
 
       if (payment.redirectUrl) {
         window.location.assign(payment.redirectUrl);
@@ -184,8 +172,8 @@ export default function CheckoutPage() {
         Checkout
       </h1>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-        Review your order, then continue to secure payment via SSLCommerz. The amount charged is
-        always confirmed by our server from current product prices.
+        Review your order, then continue to secure payment via Stripe. The amount charged is always
+        confirmed by our server from current product prices.
       </p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_380px]">
@@ -239,58 +227,22 @@ export default function CheckoutPage() {
           </section>
 
           <section className="rounded-lg border border-border bg-card p-6 shadow-card">
-            <fieldset>
-              <legend className="font-display text-lg font-bold tracking-tight">
-                Payment method
-              </legend>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <label
-                  className={`flex cursor-pointer items-start gap-3 rounded-md border p-4 transition-colors ${
-                    provider === "sslcommerz" ? "border-primary bg-accent/60" : "border-border"
-                  } ${availableProviders.sslcommerz ? "" : "cursor-not-allowed opacity-50"}`}
-                >
-                  <input
-                    type="radio"
-                    name="payment-provider"
-                    value="sslcommerz"
-                    checked={provider === "sslcommerz"}
-                    disabled={!availableProviders.sslcommerz || placing}
-                    onChange={() => setProvider("sslcommerz")}
-                    className="mt-1 accent-primary"
-                  />
-                  <span>
-                    <span className="block font-display font-bold">SSLCommerz</span>
-                    <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">
-                      Bangladeshi cards, bKash, Nagad, Rocket and more — charged in BDT.
-                    </span>
-                  </span>
-                </label>
-                <label
-                  className={`flex cursor-pointer items-start gap-3 rounded-md border p-4 transition-colors ${
-                    provider === "stripe" ? "border-primary bg-accent/60" : "border-border"
-                  } ${availableProviders.stripe ? "" : "cursor-not-allowed opacity-50"}`}
-                >
-                  <input
-                    type="radio"
-                    name="payment-provider"
-                    value="stripe"
-                    checked={provider === "stripe"}
-                    disabled={!availableProviders.stripe || placing}
-                    onChange={() => setProvider("stripe")}
-                    className="mt-1 accent-primary"
-                  />
-                  <span>
-                    <span className="block font-display font-bold">Stripe</span>
-                    <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">
-                      International cards via Stripe Checkout
-                      {availableProviders.stripe
-                        ? " (converted at the configured rate)."
-                        : " — not configured."}
-                    </span>
-                  </span>
-                </label>
-              </div>
-            </fieldset>
+            <h2 className="font-display text-lg font-bold tracking-tight">Payment method</h2>
+            <div
+              className={`mt-4 flex items-start gap-3 rounded-md border border-primary bg-accent/60 p-4 ${
+                stripeAvailable ? "" : "opacity-50"
+              }`}
+            >
+              <LockKeyhole className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <span>
+                <span className="block font-display font-bold">Stripe</span>
+                <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">
+                  {stripeAvailable
+                    ? "International cards via Stripe Checkout (BDT totals converted at the configured rate)."
+                    : "Stripe is not configured on this deployment yet."}
+                </span>
+              </span>
+            </div>
           </section>
 
           <FormError message={formError} />
@@ -328,14 +280,14 @@ export default function CheckoutPage() {
             form="checkout-form"
             className="mt-6 h-12 w-full"
             loading={placing}
-            disabled={placing}
+            disabled={placing || (!stripeAvailable && cart.subtotal > 0)}
           >
             <LockKeyhole aria-hidden="true" />
             {pendingOrder ? "Retry payment" : "Pay securely"}
           </Button>
           <p className="mt-3 text-center text-xs text-muted-foreground">
-            You’ll be redirected to SSLCommerz to complete payment. Your order is created as pending
-            first and marked paid only after verified payment.
+            You’ll be redirected to Stripe Checkout to complete payment. Your order is created as
+            pending first and marked paid only after verified webhook confirmation.
           </p>
         </aside>
       </div>

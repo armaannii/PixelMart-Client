@@ -44,7 +44,7 @@ npm run dev                    # http://localhost:3000
   pagination synced to the URL), `/products/[slug]` (gallery, buy panel, seller card,
   verified reviews + write/edit/delete), `/recommendations` (Gemini-powered discovery),
   `/compare` (side-by-side comparison), `/wishlist`, `/orders`
-- **Commerce**: `/cart`, `/checkout` (order review → SSLCommerz/Stripe redirect),
+- **Commerce**: `/cart`, `/checkout` (order review → Stripe Checkout redirect),
   `/checkout/result` (re-fetches the order by JWT and shows DB-confirmed status)
 - **Auth**: `/login`, `/signup` (email/password + Google; `returnTo` preservation, password
   policy checklist, inline errors, toasts — no email verification or password reset flows)

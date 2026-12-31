@@ -48,8 +48,7 @@ function ResultContent() {
     if (!order) return;
     setPaying(true);
     try {
-      const provider = searchParams.get("provider") === "stripe" ? "stripe" : "sslcommerz";
-      const payment = await initiateOrderPayment(order.id, provider);
+      const payment = await initiateOrderPayment(order.id);
       if (payment.redirectUrl) {
         window.location.assign(payment.redirectUrl);
         return;
@@ -104,7 +103,7 @@ function ResultContent() {
           {isPaid
             ? "Thank you — your order is paid and marked in your account. Downloads unlock once delivery is enabled for your purchase."
             : isPendingPayment
-              ? "We are still confirming your payment with SSLCommerz. If you completed payment, keep this page open and refresh in a moment — orders are only marked paid after gateway verification."
+              ? "We are still confirming your payment with Stripe. If you completed payment, keep this page open and refresh in a moment — orders are only marked paid after verified webhook confirmation."
               : isCancelled
                 ? "You cancelled at the payment gateway. Your order is still saved as pending, so you can try paying again whenever you are ready."
                 : "The payment did not complete. Your order is not marked paid — you can review your cart and try again."}

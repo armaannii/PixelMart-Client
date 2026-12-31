@@ -320,7 +320,7 @@ export default async function ProductDetailsPage({
                     <ShieldCheck className="size-4" aria-hidden="true" />
                     Payment
                   </dt>
-                  <dd className="font-medium">SSLCommerz</dd>
+                  <dd className="font-medium">Stripe</dd>
                 </div>
               </dl>
             </div>

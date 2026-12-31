@@ -55,7 +55,7 @@ export interface InitiatePaymentResult {
   provider?: string;
 }
 
-export type PaymentProvider = "sslcommerz" | "stripe";
+export type PaymentProvider = "stripe";
 
 export interface PaymentMethodAvailability {
   provider: PaymentProvider;
@@ -116,13 +116,10 @@ export function createCheckoutOrder(customerNote?: string): Promise<OrderSummary
   });
 }
 
-export function initiateOrderPayment(
-  orderId: string,
-  provider: PaymentProvider = "sslcommerz",
-): Promise<InitiatePaymentResult> {
+export function initiateOrderPayment(orderId: string): Promise<InitiatePaymentResult> {
   return authorizedRequest<InitiatePaymentResult>("/payments/initiate", {
     method: "POST",
-    body: JSON.stringify({ orderId, provider }),
+    body: JSON.stringify({ orderId }),
   });
 }
 

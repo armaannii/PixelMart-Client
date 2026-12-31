@@ -85,7 +85,6 @@ export default function AdminPaymentsPage() {
             }}
           >
             <option value="all">All providers</option>
-            <option value="sslcommerz">SSLCommerz</option>
             <option value="stripe">Stripe</option>
           </Select>
         </div>

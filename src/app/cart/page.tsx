@@ -175,7 +175,7 @@ export default function CartPage() {
               </Link>
             </Button>
             <p className="mt-3 text-center text-xs text-muted-foreground">
-              Secure payment via SSLCommerz. Prices are always confirmed server-side.
+              Secure payment via Stripe. Prices are always confirmed server-side.
             </p>
           </aside>
         </div>

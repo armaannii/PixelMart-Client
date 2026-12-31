@@ -67,7 +67,7 @@ const reasons = [
   {
     icon: CreditCard,
     title: "Secure payments",
-    description: "Checkout runs through SSLCommerz with verified payment status on every order.",
+    description: "Checkout runs through Stripe with verified payment status on every order.",
   },
   {
     icon: Store,
@@ -86,8 +86,7 @@ const steps = [
   {
     icon: CreditCard,
     title: "Pay securely",
-    description:
-      "Check out through SSLCommerz. Your payment is verified before the order completes.",
+    description: "Check out through Stripe. Your payment is verified before the order completes.",
   },
   {
     icon: Download,
