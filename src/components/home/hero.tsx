@@ -76,6 +76,7 @@ export async function Hero() {
                           alt=""
                           loading="lazy"
                           className="size-full object-cover"
+                          decoding="async"
                         />
                       ) : (
                         <div className="flex size-full items-end bg-gradient-to-br from-primary/85 via-primary to-charcoal p-4">

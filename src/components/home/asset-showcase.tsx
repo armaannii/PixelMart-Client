@@ -83,6 +83,7 @@ export async function AssetShowcase() {
                         alt={product.name}
                         loading="lazy"
                         className="absolute inset-0 size-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.04]"
+                        decoding="async"
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-end bg-gradient-to-br from-primary/90 via-primary/70 to-charcoal p-5">

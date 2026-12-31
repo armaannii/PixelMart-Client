@@ -310,6 +310,7 @@ export default function BuyerReviewsPage() {
                         alt={product.name ?? "Product"}
                         loading="lazy"
                         className="size-12 shrink-0 rounded-md object-cover"
+                        decoding="async"
                       />
                     ) : (
                       <span

@@ -182,6 +182,7 @@ export default function MyProductsPage() {
                         alt={product.name}
                         loading="lazy"
                         className="absolute inset-0 size-full object-cover"
+                        decoding="async"
                       />
                     ) : (
                       <span

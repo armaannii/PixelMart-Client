@@ -343,6 +343,7 @@ export function ProductForm({
                   src={src}
                   alt=""
                   className="size-16 rounded-md border border-border object-cover"
+                  decoding="async"
                 />
                 <button
                   type="button"

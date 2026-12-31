@@ -186,6 +186,7 @@ export default function AdminProductsPage() {
                         alt={product.name}
                         loading="lazy"
                         className="size-14 shrink-0 rounded-md object-cover"
+                        decoding="async"
                       />
                     ) : (
                       <span

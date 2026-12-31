@@ -221,6 +221,7 @@ export default function BuyerOverviewPage() {
                         alt={download.productName ?? "Product"}
                         loading="lazy"
                         className="size-11 shrink-0 rounded-md object-cover"
+                        decoding="async"
                       />
                     ) : (
                       <span

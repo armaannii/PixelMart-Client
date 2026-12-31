@@ -307,6 +307,7 @@ export default async function ProductDetailsPage({
                       alt={seller.name ?? "Seller"}
                       loading="lazy"
                       className="size-12 rounded-full object-cover"
+                      decoding="async"
                     />
                   ) : (
                     <span

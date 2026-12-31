@@ -73,6 +73,7 @@ async function CreatorsContent() {
               alt={creator.name}
               loading="lazy"
               className="mx-auto size-16 rounded-full object-cover"
+              decoding="async"
             />
           ) : (
             <span

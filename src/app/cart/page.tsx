@@ -110,6 +110,7 @@ export default function CartPage() {
                       alt={item.product.name}
                       loading="lazy"
                       className="absolute inset-0 size-full object-cover"
+                      decoding="async"
                     />
                   ) : (
                     <div className="flex size-full items-center justify-center bg-gradient-to-br from-primary/80 to-charcoal p-2 text-center font-display text-sm font-bold text-white">

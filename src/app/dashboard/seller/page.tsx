@@ -210,6 +210,7 @@ export default function SellerOverviewPage() {
                     alt={product.name ?? "Product"}
                     loading="lazy"
                     className="size-12 rounded-md object-cover"
+                    decoding="async"
                   />
                 ) : (
                   <span
