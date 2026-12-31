@@ -160,6 +160,7 @@ export default function BuyerProfilePage() {
             <Label htmlFor="buyer-profile-name">Name</Label>
             <Input
               id="buyer-profile-name"
+              autoComplete="name"
               value={name}
               disabled={saving}
               aria-invalid={Boolean(fieldErrors.name)}
@@ -171,7 +172,14 @@ export default function BuyerProfilePage() {
 
           <div className="grid gap-2">
             <Label htmlFor="buyer-profile-email">Email</Label>
-            <Input id="buyer-profile-email" type="email" value={profile.email} disabled readOnly />
+            <Input
+              id="buyer-profile-email"
+              type="email"
+              autoComplete="email"
+              value={profile.email}
+              disabled
+              readOnly
+            />
             <p className="text-xs text-muted-foreground">
               Sign-in emails cannot be changed from here.
             </p>
@@ -232,6 +240,7 @@ export default function BuyerProfilePage() {
             <Input
               id="buyer-profile-phone"
               type="tel"
+              autoComplete="tel"
               value={phone}
               disabled={saving}
               aria-invalid={Boolean(fieldErrors.phone)}
