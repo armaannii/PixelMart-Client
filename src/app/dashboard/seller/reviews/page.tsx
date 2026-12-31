@@ -1,4 +1,5 @@
 "use client";
+import { PaginationControls } from "@/components/ui/pagination-controls";
 import { StarRating } from "@/components/product/star-rating";
 import { formatNumber } from "@/lib/format";
 
@@ -152,27 +153,14 @@ export default function SellerReviewsPage() {
             ))}
           </ul>
 
-          <div className="mt-8 flex items-center justify-between gap-3">
-            <p className="text-sm text-muted-foreground" role="status">
-              Page {data.reviews.page} of {data.reviews.totalPages} · {data.reviews.total} reviews
-            </p>
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                disabled={page <= 1 || loading}
-                onClick={() => setPage((v) => Math.max(1, v - 1))}
-              >
-                Previous
-              </Button>
-              <Button
-                variant="outline"
-                disabled={page >= data.reviews.totalPages || loading}
-                onClick={() => setPage((v) => v + 1)}
-              >
-                Next
-              </Button>
-            </div>
-          </div>
+          <PaginationControls
+            page={data.reviews.page}
+            totalPages={data.reviews.totalPages}
+            total={data.reviews.total}
+            label="reviews"
+            loading={loading}
+            onPageChange={setPage}
+          />
         </>
       )}
     </Container>

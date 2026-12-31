@@ -1,4 +1,5 @@
 "use client";
+import { PaginationControls } from "@/components/ui/pagination-controls";
 import { formatPrice } from "@/lib/format";
 
 import Link from "next/link";
@@ -155,27 +156,14 @@ export default function MyOrdersPage() {
             ))}
           </ul>
 
-          <div className="mt-8 flex items-center justify-between gap-3">
-            <p className="text-sm text-muted-foreground" role="status">
-              Page {result.page} of {result.totalPages} · {result.total} orders
-            </p>
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                disabled={page <= 1 || loading}
-                onClick={() => setPage((v) => Math.max(1, v - 1))}
-              >
-                Previous
-              </Button>
-              <Button
-                variant="outline"
-                disabled={page >= result.totalPages || loading}
-                onClick={() => setPage((v) => v + 1)}
-              >
-                Next
-              </Button>
-            </div>
-          </div>
+          <PaginationControls
+            page={result.page}
+            totalPages={result.totalPages}
+            total={result.total}
+            label="orders"
+            loading={loading}
+            onPageChange={setPage}
+          />
         </>
       )}
     </Container>

@@ -1,4 +1,5 @@
 "use client";
+import { PaginationControls } from "@/components/ui/pagination-controls";
 import { formatDate } from "@/lib/format";
 
 import { ExternalLink, ShieldAlert } from "lucide-react";
@@ -382,28 +383,14 @@ export default function AdminApplicationsPage() {
             ))}
           </ul>
 
-          <div className="mt-8 flex items-center justify-between gap-3">
-            <p className="text-sm text-muted-foreground" role="status">
-              Page {applications.page} of {applications.totalPages} · {applications.total}{" "}
-              applications
-            </p>
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                disabled={page <= 1 || loading}
-                onClick={() => setPage((value) => Math.max(1, value - 1))}
-              >
-                Previous
-              </Button>
-              <Button
-                variant="outline"
-                disabled={page >= applications.totalPages || loading}
-                onClick={() => setPage((value) => value + 1)}
-              >
-                Next
-              </Button>
-            </div>
-          </div>
+          <PaginationControls
+            page={applications.page}
+            totalPages={applications.totalPages}
+            total={applications.total}
+            label="applications"
+            loading={loading}
+            onPageChange={setPage}
+          />
         </>
       )}
     </Container>
