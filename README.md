@@ -20,22 +20,22 @@ npm run dev                    # http://localhost:3000
 
 ## Environment variables
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | `http://localhost:5000/api/v1` | API base for data fetching and the Better Auth client (auth endpoints are derived as `<origin>/api/auth`) |
-| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` | Canonical frontend origin |
-| `NEXT_PUBLIC_APP_NAME` | `PixelMart` | Display name |
+| Variable               | Default                        | Purpose                                                                                                   |
+| ---------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`  | `http://localhost:5000/api/v1` | API base for data fetching and the Better Auth client (auth endpoints are derived as `<origin>/api/auth`) |
+| `NEXT_PUBLIC_APP_URL`  | `http://localhost:3000`        | Canonical frontend origin                                                                                 |
+| `NEXT_PUBLIC_APP_NAME` | `PixelMart`                    | Display name                                                                                              |
 
 ## Scripts
 
-| Script | Description |
-| --- | --- |
-| `npm run dev` | `next dev` |
-| `npm run build` | Production build (32 routes) |
-| `npm run start` | `next start` |
-| `npm run lint` | ESLint (Next flat config) |
-| `npm run typecheck` | `tsc --noEmit` (strict) |
-| `npm run format` / `format:check` | Prettier write / check |
+| Script                            | Description                  |
+| --------------------------------- | ---------------------------- |
+| `npm run dev`                     | `next dev`                   |
+| `npm run build`                   | Production build (32 routes) |
+| `npm run start`                   | `next start`                 |
+| `npm run lint`                    | ESLint (Next flat config)    |
+| `npm run typecheck`               | `tsc --noEmit` (strict)      |
+| `npm run format` / `format:check` | Prettier write / check       |
 
 ## Pages
 
@@ -81,3 +81,27 @@ skip-to-content link, skeleton/empty/error states per section, and
   decisions are always re-checked server-side from MongoDB.
 - Product images are seller-hosted (plain `<img>`), so no image-optimizer host allow-list
   is required; private files are never exposed — downloads are signed URLs issued by the API.
+- Seller product files upload directly to storage via short-lived presigned PUT URLs
+  (`/uploads/presign` → storage → `/uploads/verify`); the API server never proxies file bytes.
+
+## SEO
+
+- Root metadata with title template, OpenGraph/Twitter cards, and canonical URLs
+  (`src/app/layout.tsx`, base from `NEXT_PUBLIC_SITE_URL`).
+- `src/app/sitemap.ts` lists public routes plus every approved product slug read live
+  from the API; `src/app/robots.ts` allows public pages and disallows account areas.
+- Product pages emit per-product metadata and JSON-LD `Product` structured data
+  (offer + aggregate rating when reviews exist).
+- Dashboards, cart, checkout, orders, wishlist, compare, and auth pages are
+  `noindex` via dashboard layout metadata and an `X-Robots-Tag` middleware header
+  (`src/middleware.ts`).
+
+## E2E tests (Playwright)
+
+```bash
+npm run test:e2e   # builds against a local mock API, then runs Chromium specs
+```
+
+Specs cover the homepage shell, explore listing/empty state against the mock API
+(`e2e/mock-api.mjs`), signup/login client validation, and the unauthenticated
+dashboard redirect. No real credentials or charges are involved.

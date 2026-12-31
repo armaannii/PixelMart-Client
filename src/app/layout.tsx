@@ -6,6 +6,7 @@ import { CompareProvider } from "@/components/compare/compare-provider";
 import { Toaster } from "@/components/feedback/toaster";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
 
 import "./globals.css";
 
@@ -22,8 +23,28 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "PixelMart",
-  description: "PixelMart — a multi-vendor digital product marketplace.",
+  metadataBase: new URL(siteUrl()),
+  title: {
+    default: `${SITE_NAME} — Premium Digital Products Marketplace`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: ["digital products", "UI kits", "templates", "icons", "fonts", "marketplace"],
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — Premium Digital Products Marketplace`,
+    description: SITE_DESCRIPTION,
+    url: siteUrl(),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — Premium Digital Products Marketplace`,
+    description: SITE_DESCRIPTION,
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

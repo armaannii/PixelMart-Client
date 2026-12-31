@@ -7,7 +7,10 @@ export default function NotFoundPage() {
   return (
     <Container className="py-20 sm:py-28">
       <div className="mx-auto max-w-xl text-center">
-        <p aria-hidden="true" className="font-display text-7xl font-extrabold tracking-tight text-primary/25">
+        <p
+          aria-hidden="true"
+          className="font-display text-7xl font-extrabold tracking-tight text-primary/25"
+        >
           404
         </p>
         <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">

@@ -196,10 +196,46 @@ export function uploadProductImage(file: File): Promise<UploadedImageResult> {
   });
 }
 
-export function uploadProductFile(file: File): Promise<UploadedFileResult> {
-  const formData = new FormData();
-  formData.append("file", file);
-  return authorizedRequest<UploadedFileResult>("/uploads/file", { method: "POST", body: formData });
+interface PresignedUploadResult {
+  uploadUrl: string;
+  storageKey: string;
+  expiresAt: string;
+}
+
+/**
+ * Direct-to-storage upload: request a short-lived presigned PUT URL scoped to
+ * this seller, upload the file bytes straight to storage (never through the
+ * API server), then ask the server to verify the object exists before the
+ * key is associated with a product. Orphaned objects from failed saves are
+ * simply never referenced by any product.
+ */
+export async function uploadProductFile(
+  file: File,
+  productId?: string,
+): Promise<UploadedFileResult> {
+  const presigned = await authorizedRequest<PresignedUploadResult>("/uploads/presign", {
+    method: "POST",
+    body: JSON.stringify({
+      fileName: file.name,
+      fileType: file.type || "application/octet-stream",
+      fileSize: file.size,
+      ...(productId ? { productId } : {}),
+    }),
+  });
+
+  const putResponse = await fetch(presigned.uploadUrl, {
+    method: "PUT",
+    headers: { "content-type": file.type || "application/octet-stream" },
+    body: file,
+  });
+  if (!putResponse.ok) {
+    throw new Error("Product file upload to storage failed. Please try again.");
+  }
+
+  return authorizedRequest<UploadedFileResult>("/uploads/verify", {
+    method: "POST",
+    body: JSON.stringify({ storageKey: presigned.storageKey }),
+  });
 }
 
 export function updateSellerProfile(input: {

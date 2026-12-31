@@ -126,7 +126,7 @@ export function ProductForm({
         { storageKey: string; fileName?: string; fileType?: string; fileSize?: number } | undefined;
       if (digitalFile) {
         setStatusMessage("Uploading product file…");
-        finalDigitalFile = await uploadProductFile(digitalFile);
+        finalDigitalFile = await uploadProductFile(digitalFile, productId);
       } else if (initial?.digitalFile?.storageKey) {
         finalDigitalFile = {
           storageKey: initial.digitalFile.storageKey,

@@ -1,4 +1,5 @@
 import { BadgeCheck, Download, FileArchive, ShieldCheck, Star, Tag } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -12,6 +13,7 @@ import { ProductReviews } from "@/components/reviews/product-reviews";
 import { ProductGallery, type GalleryImage } from "@/components/product/product-gallery";
 import { Badge } from "@/components/ui/badge";
 import { fetchApiData, type ProductDetails } from "@/lib/server-api";
+import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +55,39 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const details = await fetchApiData<ProductDetails>(`/products/${encodeURIComponent(slug)}`);
+  const product = details?.product;
+  if (!product) {
+    return { title: "Product not found", robots: { index: false, follow: false } };
+  }
+  const description = product.description?.slice(0, 160) ?? product.name;
+  const canonical = `/products/${product.slug}`;
+  return {
+    title: product.name,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      title: product.name,
+      description,
+      url: `${siteUrl()}${canonical}`,
+      images: product.thumbnailUrl ? [{ url: product.thumbnailUrl, alt: product.name }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.name,
+      description,
+      images: product.thumbnailUrl ? [product.thumbnailUrl] : undefined,
+    },
+  };
+}
+
 export default async function ProductDetailsPage({
   params,
 }: {
@@ -86,8 +121,38 @@ export default async function ProductDetailsPage({
     typeof product.category === "object" && product.category?.slug ? product.category.slug : null;
   const fileSize = formatFileSize(product.digitalFile?.fileSize);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description ?? product.name,
+    image: galleryImages.map((image) => image.src),
+    sku: product.slug,
+    ...(seller?.name ? { brand: { "@type": "Brand", name: seller.name } } : {}),
+    offers: {
+      "@type": "Offer",
+      url: `${siteUrl()}/products/${product.slug}`,
+      priceCurrency: "USD",
+      price: effectivePrice,
+      availability: "https://schema.org/InStock",
+    },
+    ...(typeof product.rating === "number" && (product.reviewsCount ?? 0) > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: product.rating,
+            reviewCount: product.reviewsCount,
+          },
+        }
+      : {}),
+  };
+
   return (
     <Container className="py-10 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
