@@ -36,6 +36,18 @@ export function NotificationBell() {
     }
   }, [load, session?.user]);
 
+  // Close the panel with the Escape key, like other dismissible popovers.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   async function handleToggle() {
     const nextOpen = !open;
     setOpen(nextOpen);
