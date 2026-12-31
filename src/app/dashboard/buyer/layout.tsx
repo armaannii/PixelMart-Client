@@ -1,4 +1,5 @@
 "use client";
+import { isNavActive } from "@/lib/navigation";
 
 import { LayoutDashboard, Package, Star, UserRound } from "lucide-react";
 import Link from "next/link";
@@ -17,11 +18,6 @@ const navItems = [
   { label: "My Reviews", href: "/dashboard/buyer/reviews", icon: Star },
   { label: "Profile", href: "/dashboard/buyer/profile", icon: UserRound },
 ];
-
-function isActive(pathname: string, href: string): boolean {
-  if (href === "/dashboard/buyer") return pathname === href;
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
 
 export default function BuyerDashboardLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -54,10 +50,10 @@ export default function BuyerDashboardLayout({ children }: { children: ReactNode
             <Link
               key={item.href}
               href={item.href}
-              aria-current={isActive(pathname, item.href) ? "page" : undefined}
+              aria-current={isNavActive(pathname, item.href) ? "page" : undefined}
               className={cn(
                 "flex items-center gap-3 rounded-md px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                isActive(pathname, item.href)
+                isNavActive(pathname, item.href)
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-foreground/75 hover:bg-accent hover:text-foreground",
               )}
@@ -81,10 +77,10 @@ export default function BuyerDashboardLayout({ children }: { children: ReactNode
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                aria-current={isNavActive(pathname, item.href) ? "page" : undefined}
                 className={cn(
                   "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isActive(pathname, item.href)
+                  isNavActive(pathname, item.href)
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card text-foreground/80",
                 )}
