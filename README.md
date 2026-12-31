@@ -73,6 +73,29 @@ described-by errors, visible focus rings, `role="status"`/`role="alert"` on asyn
 skip-to-content link, skeleton/empty/error states per section, and
 `prefers-reduced-motion` support in Motion reveals and CSS transitions.
 
+## Shared client utilities & components
+
+Browser data modules share one authenticated-fetch helper and formatting utilities —
+don't copy them per feature:
+
+- [`src/lib/api-client.ts`](./src/lib/api-client.ts) — `apiBaseUrl()` + `authorizedRequest()`
+  (JWT attach, JSON/FormData handling, `{ data }` envelope unwrap). Server components
+  keep using `fetchApiData` from [`src/lib/server-api.ts`](./src/lib/server-api.ts), which
+  intentionally stays free of browser auth imports.
+- [`src/lib/format.ts`](./src/lib/format.ts) — `formatPrice` (USD default; pass `"BDT"` or a
+  record currency explicitly), `formatDate`, `formatNumber`, `formatFileSize`,
+  `getInitials`, `getDiscountPercent`.
+- [`src/lib/navigation.ts`](./src/lib/navigation.ts) — `isNavActive()` for dashboard nav
+  highlighting; [`src/lib/use-auth-redirect.ts`](./src/lib/use-auth-redirect.ts) —
+  `useRedirectIfAuthenticated()` for login/signup.
+- Shared UI: `StarRating` (`components/product/star-rating.tsx`, `rounded` prop for
+  fractional ratings), `PaginationControls` (`components/ui/pagination-controls.tsx`) for
+  dashboard/admin lists, and `FieldError`/`FormError` (`components/auth/auth-shell.tsx`)
+  for all forms including the seller product form.
+- Route loading skeletons: `explore/loading.tsx`, `products/[slug]/loading.tsx`,
+  `dashboard/loading.tsx`. The navbar shows signed-in users a cart shortcut with the
+  live item count, and the comparison bar syncs across browser tabs via `storage` events.
+
 ## Notes
 
 - Auth uses the official Better Auth React client with the JWT plugin
@@ -95,6 +118,9 @@ skip-to-content link, skeleton/empty/error states per section, and
 - Dashboards, cart, checkout, orders, wishlist, compare, and auth pages are
   `noindex` via dashboard layout metadata and an `X-Robots-Tag` middleware header
   (`src/middleware.ts`).
+- Explore, sell, and recommendations pages have their own metadata layouts; the
+  homepage emits `WebSite` JSON-LD with a search action, and `src/app/manifest.ts`
+  provides web-app manifest metadata.
 
 ## E2E tests (Playwright)
 
