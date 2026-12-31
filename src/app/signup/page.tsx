@@ -3,7 +3,7 @@
 import { Check, Eye, EyeOff, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 import { AuthShell, FieldError, FormError, OrDivider } from "@/components/auth/auth-shell";
 import { GoogleButton } from "@/components/auth/google-button";
@@ -11,7 +11,7 @@ import { toast } from "@/components/feedback/toaster";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { signUp, useSession } from "@/lib/auth-client";
+import { signUp } from "@/lib/auth-client";
 import {
   getAuthErrorMessage,
   isValidEmail,
@@ -19,11 +19,12 @@ import {
   passwordChecks,
   readReturnTo,
 } from "@/lib/auth-validators";
+import { useRedirectIfAuthenticated } from "@/lib/use-auth-redirect";
 import { cn } from "@/lib/utils";
 
 export default function SignupPage() {
   const router = useRouter();
-  const { data: session } = useSession();
+  useRedirectIfAuthenticated();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [image, setImage] = useState("");
@@ -37,12 +38,6 @@ export default function SignupPage() {
   }>({});
   const [formError, setFormError] = useState<string | undefined>();
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (session?.user) {
-      router.replace(readReturnTo());
-    }
-  }, [router, session]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
