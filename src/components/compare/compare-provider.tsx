@@ -67,6 +67,14 @@ export function CompareProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setEntries(readStored());
+    // Keep the comparison in sync when another tab changes it.
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY) {
+        setEntries(readStored());
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const persist = useCallback((next: CompareEntry[]) => {
