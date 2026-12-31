@@ -4,7 +4,7 @@ import { CircleAlert, FileUp, ImagePlus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 
-import { FormError } from "@/components/auth/auth-shell";
+import { FieldError, FormError } from "@/components/auth/auth-shell";
 import { toast } from "@/components/feedback/toaster";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -211,7 +211,7 @@ export function ProductForm({
           placeholder="e.g. Dashboard UI Kit"
           onChange={(event) => setName(event.target.value)}
         />
-        <FieldErrorText id="product-name-error" message={fieldErrors.name} />
+        <FieldError id="product-name-error" message={fieldErrors.name} />
       </div>
 
       <div className="grid gap-2">
@@ -230,7 +230,7 @@ export function ProductForm({
             </option>
           ))}
         </Select>
-        <FieldErrorText id="product-category-error" message={fieldErrors.category} />
+        <FieldError id="product-category-error" message={fieldErrors.category} />
       </div>
 
       <div className="grid gap-2">
@@ -245,7 +245,7 @@ export function ProductForm({
           placeholder="What buyers get, what's included, and licensing notes (at least 10 characters)"
           onChange={(event) => setDescription(event.target.value)}
         />
-        <FieldErrorText id="product-description-error" message={fieldErrors.description} />
+        <FieldError id="product-description-error" message={fieldErrors.description} />
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -263,7 +263,7 @@ export function ProductForm({
             aria-describedby={fieldErrors.price ? "product-price-error" : undefined}
             onChange={(event) => setPrice(event.target.value)}
           />
-          <FieldErrorText id="product-price-error" message={fieldErrors.price} />
+          <FieldError id="product-price-error" message={fieldErrors.price} />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="product-discount-price">
@@ -282,7 +282,7 @@ export function ProductForm({
             placeholder="Lower than regular price"
             onChange={(event) => setDiscountPrice(event.target.value)}
           />
-          <FieldErrorText id="product-discount-error" message={fieldErrors.discountPrice} />
+          <FieldError id="product-discount-error" message={fieldErrors.discountPrice} />
         </div>
       </div>
 
@@ -302,7 +302,7 @@ export function ProductForm({
           <p className="text-xs text-muted-foreground">
             JPEG, PNG, WebP, GIF, or AVIF — up to 5 MB.
           </p>
-          <FieldErrorText id="product-thumbnail-file-error" message={fieldErrors.thumbnailFile} />
+          <FieldError id="product-thumbnail-file-error" message={fieldErrors.thumbnailFile} />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="product-thumbnail-url">…or thumbnail URL</Label>
@@ -316,7 +316,7 @@ export function ProductForm({
             placeholder="https://…"
             onChange={(event) => setThumbnailUrl(event.target.value)}
           />
-          <FieldErrorText id="product-thumbnail-url-error" message={fieldErrors.thumbnailUrl} />
+          <FieldError id="product-thumbnail-url-error" message={fieldErrors.thumbnailUrl} />
         </div>
       </div>
 
@@ -333,7 +333,7 @@ export function ProductForm({
           disabled={submitting}
           onChange={(event) => setPreviewFiles(Array.from(event.target.files ?? []))}
         />
-        <FieldErrorText id="product-previews-error" message={fieldErrors.previewFiles} />
+        <FieldError id="product-previews-error" message={fieldErrors.previewFiles} />
         {previewImages.length > 0 ? (
           <ul className="flex flex-wrap gap-2" aria-label="Existing preview images">
             {previewImages.map((src) => (
@@ -382,7 +382,7 @@ export function ProductForm({
             {initial.digitalFile.fileType ? ` (${initial.digitalFile.fileType})` : ""}
           </p>
         ) : null}
-        <FieldErrorText id="product-file-error" message={fieldErrors.digitalFile} />
+        <FieldError id="product-file-error" message={fieldErrors.digitalFile} />
       </div>
 
       <div className="grid gap-2">
@@ -420,14 +420,5 @@ export function ProductForm({
         </Button>
       </div>
     </form>
-  );
-}
-
-function FieldErrorText({ id, message }: { id: string; message?: string }) {
-  if (!message) return null;
-  return (
-    <p id={id} role="alert" className="text-sm font-medium text-destructive">
-      {message}
-    </p>
   );
 }
