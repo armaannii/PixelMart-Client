@@ -1,5 +1,11 @@
 import { StarRating } from "@/components/product/star-rating";
-import { formatFileSize, formatNumber, formatPrice, getInitials } from "@/lib/format";
+import {
+  formatFileSize,
+  formatNumber,
+  formatPrice,
+  getDiscountPercent,
+  getInitials,
+} from "@/lib/format";
 import { BadgeCheck, Download, FileArchive, ShieldCheck, Tag } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -68,9 +74,7 @@ export default async function ProductDetailsPage({
   const effectivePrice = product.discountPrice ?? product.effectivePrice ?? product.price;
   const hasDiscount =
     typeof product.discountPrice === "number" && product.discountPrice < product.price;
-  const discountPercent = hasDiscount
-    ? Math.round(((product.price - effectivePrice) / product.price) * 100)
-    : 0;
+  const discountPercent = getDiscountPercent(product.price, product.discountPrice);
 
   const galleryImages: GalleryImage[] = [
     ...(product.thumbnailUrl ? [{ src: product.thumbnailUrl, alt: product.name }] : []),

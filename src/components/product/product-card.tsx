@@ -1,5 +1,5 @@
 import { StarRating } from "@/components/product/star-rating";
-import { formatNumber } from "@/lib/format";
+import { formatNumber, formatPrice, getDiscountPercent } from "@/lib/format";
 import { BadgeCheck, ImageOff } from "lucide-react";
 import Link from "next/link";
 
@@ -40,9 +40,6 @@ export interface ProductCardData {
   } | null;
 }
 
-const currencyFormatter = (currencyCode: string) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: currencyCode });
-
 function categoryName(category: ProductCardData["category"]): string | undefined {
   if (!category) return undefined;
   return typeof category === "string" ? category : category.name;
@@ -63,13 +60,10 @@ export function ProductCard({
   showWishlistButton?: boolean;
   showCompareButton?: boolean;
 }) {
-  const format = currencyFormatter(currencyCode);
   const effectivePrice = product.discountPrice ?? product.effectivePrice ?? product.price;
   const hasDiscount =
     typeof product.discountPrice === "number" && product.discountPrice < product.price;
-  const discountPercent = hasDiscount
-    ? Math.round(((product.price - effectivePrice) / product.price) * 100)
-    : 0;
+  const discountPercent = getDiscountPercent(product.price, product.discountPrice);
 
   return (
     <article
@@ -149,11 +143,11 @@ export function ProductCard({
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <p className="flex items-baseline gap-2">
             <span className="font-display text-xl font-extrabold tracking-tight">
-              {format.format(effectivePrice)}
+              {formatPrice(effectivePrice, currencyCode)}
             </span>
             {hasDiscount ? (
               <span className="text-sm text-muted-foreground line-through">
-                {format.format(product.price)}
+                {formatPrice(product.price, currencyCode)}
               </span>
             ) : null}
           </p>

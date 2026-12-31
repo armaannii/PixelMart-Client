@@ -3,6 +3,15 @@ export function formatPrice(value: number, currency = "USD"): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(value);
 }
 
+/**
+ * Whole-percent discount of `discountPrice` relative to `price`
+ * (0 when there is no valid discounted price).
+ */
+export function getDiscountPercent(price: number, discountPrice?: number | null): number {
+  if (typeof discountPrice !== "number" || discountPrice < 0 || discountPrice >= price) return 0;
+  return Math.round(((price - discountPrice) / price) * 100);
+}
+
 /** Formats an ISO date string as a medium localized date (e.g. "Jan 5, 2026"). */
 export function formatDate(value: string): string {
   return new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date(value));
