@@ -1,4 +1,5 @@
 "use client";
+import { StarRating } from "@/components/product/star-rating";
 
 import { BadgeCheck, Pencil, Star, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -23,22 +24,6 @@ import {
 } from "@/lib/reviews-api";
 import type { PublicReview } from "@/lib/server-api";
 import { cn } from "@/lib/utils";
-
-function Stars({ rating }: { rating: number }) {
-  return (
-    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => (
-        <Star
-          key={index}
-          className={cn(
-            "size-4",
-            index < rating ? "fill-coral text-coral" : "fill-muted text-muted-foreground/50",
-          )}
-        />
-      ))}
-    </span>
-  );
-}
 
 function RatingInput({
   value,
@@ -237,7 +222,7 @@ export function ProductReviews({
               )}
             >
               <div className="flex flex-wrap items-center gap-2">
-                <Stars rating={review.rating} />
+                <StarRating rating={review.rating} />
                 <span className="sr-only">Rated {review.rating} out of 5</span>
                 {review.verifiedPurchase ? (
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-foreground">

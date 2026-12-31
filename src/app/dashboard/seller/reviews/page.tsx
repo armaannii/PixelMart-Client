@@ -1,7 +1,8 @@
 "use client";
+import { StarRating } from "@/components/product/star-rating";
 import { formatNumber } from "@/lib/format";
 
-import { BadgeCheck, Star } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { ErrorState } from "@/components/feedback/error-state";
@@ -11,23 +12,6 @@ import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fetchSellerReviews, type SellerReviewsData } from "@/lib/seller-dashboard-api";
-import { cn } from "@/lib/utils";
-
-function Stars({ rating }: { rating: number }) {
-  return (
-    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => (
-        <Star
-          key={index}
-          className={cn(
-            "size-4",
-            index < rating ? "fill-coral text-coral" : "fill-muted text-muted-foreground/50",
-          )}
-        />
-      ))}
-    </span>
-  );
-}
 
 export default function SellerReviewsPage() {
   const [data, setData] = useState<SellerReviewsData | null>(null);
@@ -98,7 +82,7 @@ export default function SellerReviewsPage() {
                 {data.summary.averageRating ? data.summary.averageRating.toFixed(1) : "—"}
               </p>
               <div className="mt-2">
-                <Stars rating={Math.round(data.summary.averageRating)} />
+                <StarRating rating={Math.round(data.summary.averageRating)} />
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
                 {formatNumber(data.summary.totalReviews)} reviews
@@ -138,7 +122,7 @@ export default function SellerReviewsPage() {
                 className="rounded-lg border border-border bg-card p-6 shadow-card"
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <Stars rating={review.rating} />
+                  <StarRating rating={review.rating} />
                   <span className="sr-only">Rated {review.rating} out of 5</span>
                   {review.verifiedPurchase ? (
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-foreground">

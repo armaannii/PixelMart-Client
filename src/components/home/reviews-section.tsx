@@ -1,5 +1,6 @@
+import { StarRating } from "@/components/product/star-rating";
 import Link from "next/link";
-import { BadgeCheck, Star } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import { Suspense } from "react";
 
 import { ErrorState } from "@/components/feedback/error-state";
@@ -10,23 +11,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
 import { fetchApiData, type PublicReview } from "@/lib/server-api";
-import { cn } from "@/lib/utils";
-
-function Stars({ rating }: { rating: number }) {
-  return (
-    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => (
-        <Star
-          key={index}
-          className={cn(
-            "size-4",
-            index < rating ? "fill-coral text-coral" : "fill-muted text-muted-foreground/50",
-          )}
-        />
-      ))}
-    </span>
-  );
-}
 
 async function ReviewsContent() {
   const reviews = await fetchApiData<PublicReview[]>("/reviews?limit=4");
@@ -61,7 +45,7 @@ async function ReviewsContent() {
           key={review.id}
           className="flex h-full flex-col rounded-lg border border-border bg-card p-6 shadow-card"
         >
-          <Stars rating={review.rating} />
+          <StarRating rating={review.rating} />
           <span className="sr-only">Rated {review.rating} out of 5.</span>
           {review.title ? (
             <h3 className="mt-3 font-display text-base font-bold leading-snug">{review.title}</h3>

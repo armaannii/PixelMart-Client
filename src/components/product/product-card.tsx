@@ -1,5 +1,6 @@
+import { StarRating } from "@/components/product/star-rating";
 import { formatNumber } from "@/lib/format";
-import { BadgeCheck, ImageOff, Star } from "lucide-react";
+import { BadgeCheck, ImageOff } from "lucide-react";
 import Link from "next/link";
 
 import { CompareToggleButton } from "@/components/compare/compare-toggle-button";
@@ -41,23 +42,6 @@ export interface ProductCardData {
 
 const currencyFormatter = (currencyCode: string) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: currencyCode });
-
-function Stars({ rating }: { rating: number }) {
-  const filled = Math.round(Math.min(5, Math.max(0, rating)));
-  return (
-    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => (
-        <Star
-          key={index}
-          className={cn(
-            "size-3.5",
-            index < filled ? "fill-coral text-coral" : "fill-muted text-muted-foreground/50",
-          )}
-        />
-      ))}
-    </span>
-  );
-}
 
 function categoryName(category: ProductCardData["category"]): string | undefined {
   if (!category) return undefined;
@@ -153,7 +137,7 @@ export function ProductCard({
 
         {typeof product.rating === "number" && product.reviewsCount ? (
           <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-            <Stars rating={product.rating} />
+            <StarRating className="size-3.5" rounded rating={product.rating} />
             <span className="sr-only">Rated {product.rating} out of 5.</span>
             <span aria-hidden="true">
               {product.rating.toFixed(1)}

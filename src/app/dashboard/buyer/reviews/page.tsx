@@ -1,4 +1,5 @@
 "use client";
+import { StarRating } from "@/components/product/star-rating";
 
 import { BadgeCheck, Pencil, Star, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -24,22 +25,6 @@ import {
   type ReviewSummary,
 } from "@/lib/reviews-api";
 import { cn } from "@/lib/utils";
-
-function Stars({ rating, size = "size-4" }: { rating: number; size?: string }) {
-  return (
-    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => (
-        <Star
-          key={index}
-          className={cn(
-            size,
-            index < rating ? "fill-coral text-coral" : "fill-muted text-muted-foreground/50",
-          )}
-        />
-      ))}
-    </span>
-  );
-}
 
 function RatingInput({
   value,
@@ -391,7 +376,7 @@ export default function BuyerReviewsPage() {
                       {review.product?.name ?? "Product"}
                     </p>
                     <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                      <Stars rating={review.rating} />
+                      <StarRating rating={review.rating} />
                       {review.verifiedPurchase ? (
                         <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-foreground">
                           <BadgeCheck className="size-3.5" aria-hidden="true" />

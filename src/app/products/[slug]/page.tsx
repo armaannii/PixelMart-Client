@@ -1,5 +1,6 @@
+import { StarRating } from "@/components/product/star-rating";
 import { formatFileSize, formatNumber, formatPrice, getInitials } from "@/lib/format";
-import { BadgeCheck, Download, FileArchive, ShieldCheck, Star, Tag } from "lucide-react";
+import { BadgeCheck, Download, FileArchive, ShieldCheck, Tag } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,26 +16,8 @@ import { ProductGallery, type GalleryImage } from "@/components/product/product-
 import { Badge } from "@/components/ui/badge";
 import { fetchApiData, type ProductDetails } from "@/lib/server-api";
 import { siteUrl } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
-
-function Stars({ rating }: { rating: number }) {
-  const filled = Math.round(Math.min(5, Math.max(0, rating)));
-  return (
-    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => (
-        <Star
-          key={index}
-          className={cn(
-            "size-4",
-            index < filled ? "fill-coral text-coral" : "fill-muted text-muted-foreground/50",
-          )}
-        />
-      ))}
-    </span>
-  );
-}
 
 export async function generateMetadata({
   params,
@@ -219,7 +202,7 @@ export default async function ProductDetailsPage({
 
             {product.rating !== undefined ? (
               <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <Stars rating={product.rating} />
+                <StarRating rounded rating={product.rating} />
                 <span className="sr-only">Rated {product.rating} out of 5</span>
                 <span aria-hidden="true">
                   {product.rating.toFixed(1)}
