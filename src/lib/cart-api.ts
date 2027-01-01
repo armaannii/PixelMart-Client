@@ -99,8 +99,24 @@ export async function fetchPaymentMethods(): Promise<PaymentMethodAvailability[]
   return payload.data ?? [];
 }
 
-export function fetchMyOrders(page = 1, limit = 10): Promise<PaginatedResult<OrderSummary>> {
-  return authorizedRequest<PaginatedResult<OrderSummary>>(`/orders/me?page=${page}&limit=${limit}`);
+export interface MyOrdersFilters {
+  status?: string;
+  search?: string;
+  from?: string;
+  to?: string;
+}
+
+export function fetchMyOrders(
+  page = 1,
+  limit = 10,
+  filters: MyOrdersFilters = {},
+): Promise<PaginatedResult<OrderSummary>> {
+  const query = new URLSearchParams({ page: String(page), limit: String(limit) });
+  if (filters.status) query.set("status", filters.status);
+  if (filters.search?.trim()) query.set("search", filters.search.trim());
+  if (filters.from) query.set("from", filters.from);
+  if (filters.to) query.set("to", filters.to);
+  return authorizedRequest<PaginatedResult<OrderSummary>>(`/orders/me?${query.toString()}`);
 }
 
 export interface OrderDetail extends OrderSummary {

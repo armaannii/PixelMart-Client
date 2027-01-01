@@ -4,6 +4,7 @@ import { isNavActive } from "@/lib/navigation";
 import {
   BadgeCheck,
   CreditCard,
+  Download,
   LayoutDashboard,
   Package,
   ShieldAlert,
@@ -31,6 +32,7 @@ const navItems = [
   { label: "Seller Verifications", href: "/dashboard/admin/verifications", icon: BadgeCheck },
   { label: "Products", href: "/dashboard/admin/products", icon: Package },
   { label: "Orders", href: "/dashboard/admin/orders", icon: ShoppingBag },
+  { label: "My Purchases", href: "/dashboard/admin/purchases", icon: Download },
   { label: "Payments", href: "/dashboard/admin/payments", icon: CreditCard },
   { label: "Reviews", href: "/admin/reviews", icon: Star },
   { label: "Profile", href: "/dashboard/admin/profile", icon: UserRound },
