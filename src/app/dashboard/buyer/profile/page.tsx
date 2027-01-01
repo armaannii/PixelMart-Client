@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { FieldError, FormError } from "@/components/auth/auth-shell";
+import { ChangePasswordForm } from "@/components/auth/change-password-form";
 import { ErrorState } from "@/components/feedback/error-state";
 import { toast } from "@/components/feedback/toaster";
 import { Container } from "@/components/layout/container";
@@ -262,6 +263,10 @@ export default function BuyerProfilePage() {
             </Link>
           </div>
         </form>
+
+        <div className="mt-6">
+          <ChangePasswordForm />
+        </div>
       </div>
     </Container>
   );

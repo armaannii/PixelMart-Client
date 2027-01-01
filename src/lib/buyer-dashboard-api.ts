@@ -6,6 +6,7 @@ export interface BuyerOverview {
   totalSpent: number;
   downloadableProducts: number;
   totalReviews: number;
+  wishlistCount: number;
   recentPurchases: OrderSummary[];
   recentDownloads: Array<{
     productId: string;

@@ -1,5 +1,6 @@
 "use client";
 
+import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -10,8 +11,10 @@ import { ProductCardSkeleton } from "@/components/feedback/skeletons";
 import { Container } from "@/components/layout/container";
 import { ProductCard } from "@/components/product/product-card";
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/feedback/toaster";
 import { useSession } from "@/lib/auth-client";
-import { fetchWishlist, type WishlistData } from "@/lib/features-api";
+import { addToCart } from "@/lib/cart-api";
+import { fetchWishlist, removeFromWishlist, type WishlistData } from "@/lib/features-api";
 
 export default function WishlistPage() {
   const router = useRouter();
@@ -19,6 +22,7 @@ export default function WishlistPage() {
   const [wishlist, setWishlist] = useState<WishlistData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [movingId, setMovingId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -43,6 +47,22 @@ export default function WishlistPage() {
       void load();
     }
   }, [isPending, load, router, session?.user]);
+
+  async function handleMoveToCart(productId: string, productName: string) {
+    setMovingId(productId);
+    try {
+      await addToCart(productId);
+      await removeFromWishlist(productId);
+      toast.success("Moved to cart", { description: productName });
+      await load();
+    } catch (moveError) {
+      const message =
+        moveError instanceof Error ? moveError.message : "Could not move this item to your cart.";
+      toast.error("Could not move to cart", { description: message });
+    } finally {
+      setMovingId(null);
+    }
+  }
 
   return (
     <Container className="py-10 sm:py-14">
@@ -95,6 +115,18 @@ export default function WishlistPage() {
               <p className="mt-2 text-xs text-muted-foreground">
                 {wishlist.productIds.includes(product.id) ? "Saved to your wishlist" : ""}
               </p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="mt-2 w-full"
+                loading={movingId === product.id}
+                disabled={movingId === product.id}
+                onClick={() => void handleMoveToCart(product.id, product.name)}
+                aria-label={`Move ${product.name} to cart`}
+              >
+                <ShoppingCart className="size-4" aria-hidden="true" />
+                Move to cart
+              </Button>
             </li>
           ))}
         </ul>

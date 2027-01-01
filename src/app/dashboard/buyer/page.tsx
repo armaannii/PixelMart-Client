@@ -1,7 +1,7 @@
 "use client";
 import { formatDate } from "@/lib/format";
 
-import { Download, Package, ShoppingBag, Star, Wallet } from "lucide-react";
+import { Download, Heart, Package, ShoppingBag, Star, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
@@ -107,6 +107,12 @@ export default function BuyerOverviewPage() {
       value: String(overview.totalReviews),
       hint: "Written by you",
     },
+    {
+      icon: Heart,
+      label: "Wishlist items",
+      value: String(overview.wishlistCount ?? 0),
+      hint: "Saved for later — view wishlist below",
+    },
   ];
 
   return (
@@ -116,7 +122,7 @@ export default function BuyerOverviewPage() {
         Your purchases, spending, downloads, and reviews — all from your PixelMart account.
       </p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {stats.map((stat) => (
           <div key={stat.label} className="rounded-lg border border-border bg-card p-5 shadow-card">
             <stat.icon className="size-5 text-primary" aria-hidden="true" />
@@ -125,6 +131,15 @@ export default function BuyerOverviewPage() {
             <p className="text-xs text-muted-foreground">{stat.hint}</p>
           </div>
         ))}
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button variant="outline" size="sm" asChild>
+          <Link href="/wishlist">View wishlist</Link>
+        </Button>
+        <Button variant="outline" size="sm" asChild>
+          <Link href="/explore">Discover products</Link>
+        </Button>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">

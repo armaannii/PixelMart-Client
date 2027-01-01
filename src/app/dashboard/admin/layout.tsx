@@ -10,6 +10,7 @@ import {
   ShoppingBag,
   Star,
   Store,
+  UserRound,
   Users,
 } from "lucide-react";
 import Link from "next/link";
@@ -32,6 +33,7 @@ const navItems = [
   { label: "Orders", href: "/dashboard/admin/orders", icon: ShoppingBag },
   { label: "Payments", href: "/dashboard/admin/payments", icon: CreditCard },
   { label: "Reviews", href: "/admin/reviews", icon: Star },
+  { label: "Profile", href: "/dashboard/admin/profile", icon: UserRound },
 ];
 
 export default function AdminDashboardLayout({ children }: { children: ReactNode }) {

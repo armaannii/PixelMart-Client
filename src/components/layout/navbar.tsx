@@ -18,10 +18,17 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { label: "Marketplace", href: "/explore" },
   { label: "AI Discover", href: "/recommendations" },
+  { label: "Compare", href: "/compare" },
   { label: "Trending", href: "/#trending" },
   { label: "My Orders", href: "/orders" },
   { label: "Sell on PixelMart", href: "/sell" },
 ];
+
+function profileHrefForRole(role: string | undefined): string {
+  if (role === "Admin") return "/dashboard/admin/profile";
+  if (role === "Seller") return "/dashboard/seller/profile";
+  return "/dashboard/buyer/profile";
+}
 
 export function Logo() {
   return (
@@ -136,7 +143,11 @@ export function Navbar() {
             <>
               <CartLink userId={user.id} />
               <NotificationBell />
-              <span className="flex max-w-44 items-center gap-2 text-sm font-medium text-foreground/80">
+              <Link
+                href={profileHrefForRole((user as { role?: string }).role)}
+                aria-label={`Profile (${user.name})`}
+                className="flex max-w-44 items-center gap-2 rounded-md text-sm font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 <span
                   aria-hidden="true"
                   className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-accent font-display text-xs font-bold text-accent-foreground"
@@ -144,7 +155,7 @@ export function Navbar() {
                   {getInitials(user.name)}
                 </span>
                 <span className="truncate">{user.name}</span>
-              </span>
+              </Link>
               <Button
                 variant="ghost"
                 loading={signingOut}
