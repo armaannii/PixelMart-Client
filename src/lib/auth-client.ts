@@ -22,6 +22,15 @@ function isLoopbackHost(hostname: string): boolean {
  */
 export function resolveApiBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1";
+  // NEXT_PUBLIC_API_URL="same-origin" (or explicitly empty) enables
+  // same-origin mode: browser calls go to this origin's /api/* and Next
+  // rewrites proxy them to the deployed API (see next.config.ts), so
+  // session cookies are first-party and never blocked as third-party.
+  if (configured === "" || configured === "same-origin") {
+    return typeof window !== "undefined"
+      ? `${window.location.origin}/api/v1`
+      : "http://localhost:5000/api/v1";
+  }
   const url = new URL(configured);
   if (
     typeof window !== "undefined" &&
