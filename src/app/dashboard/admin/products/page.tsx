@@ -2,7 +2,7 @@
 import { PaginationControls } from "@/components/ui/pagination-controls";
 import { formatNumber } from "@/lib/format";
 
-import { Archive, Check, CircleAlert, Trash2, X } from "lucide-react";
+import { Archive, Check, CircleAlert, Sparkles, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { EmptyState } from "@/components/feedback/empty-state";
@@ -23,6 +23,7 @@ import {
   fetchAdminProducts,
   rejectProduct,
 } from "@/lib/admin-api";
+import { reviewProductWithAi, type ModerationReviewResult } from "@/lib/ai-recommendations-api";
 import type { PaginatedResult } from "@/lib/server-api";
 import type { ProductCardData } from "@/components/product/product-card";
 import { cn } from "@/lib/utils";
@@ -45,6 +46,26 @@ export default function AdminProductsPage() {
   const [rejectingId, setRejectingId] = useState<string | null>(null);
   const [reason, setReason] = useState("");
   const [actingId, setActingId] = useState<string | null>(null);
+  const [aiReviewingId, setAiReviewingId] = useState<string | null>(null);
+  const [aiReviews, setAiReviews] = useState<Record<string, ModerationReviewResult>>({});
+  const [aiErrors, setAiErrors] = useState<Record<string, string>>({});
+
+  async function handleAiReview(product: ProductCardData) {
+    setAiReviewingId(product.id);
+    setAiErrors((current) => ({ ...current, [product.id]: "" }));
+    try {
+      const review = await reviewProductWithAi(product.id);
+      setAiReviews((current) => ({ ...current, [product.id]: review }));
+    } catch (reviewError) {
+      setAiErrors((current) => ({
+        ...current,
+        [product.id]:
+          reviewError instanceof Error ? reviewError.message : "AI review is unavailable.",
+      }));
+    } finally {
+      setAiReviewingId(null);
+    }
+  }
 
   const load = useCallback(async () => {
     setLoading(true);

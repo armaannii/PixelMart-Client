@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleAlert, FileUp, ImagePlus, X } from "lucide-react";
+import { CircleAlert, FileUp, ImagePlus, Sparkles, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 
@@ -20,6 +20,10 @@ import {
   uploadProductImage,
 } from "@/lib/seller-dashboard-api";
 import { fetchApiData, type PaginatedResult } from "@/lib/server-api";
+import {
+  generateSellerContent,
+  type SellerContentResult,
+} from "@/lib/ai-recommendations-api";
 
 const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/gif,image/avif";
 const FILE_ACCEPT =
@@ -62,6 +66,41 @@ export function ProductForm({
   const [formError, setFormError] = useState<string | undefined>();
   const [submitting, setSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [aiNotes, setAiNotes] = useState("");
+  const [aiResult, setAiResult] = useState<SellerContentResult | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+
+  async function handleGenerateWithAi() {
+    setAiLoading(true);
+    setAiError(null);
+    try {
+      const categoryName = categories.find((option) => option.id === category)?.name;
+      const parsedPrice = Number(price);
+      const result = await generateSellerContent({
+        productId,
+        name: name.trim() || undefined,
+        categoryName,
+        price: Number.isFinite(parsedPrice) && parsedPrice >= 0 ? parsedPrice : undefined,
+        tags: tags
+          .split(",")
+          .map((tag) => tag.trim())
+          .filter(Boolean)
+          .slice(0, 10),
+        description: description.trim() || undefined,
+        notes: aiNotes.trim() || undefined,
+      });
+      setAiResult(result);
+    } catch (generateError) {
+      setAiError(
+        generateError instanceof Error
+          ? generateError.message
+          : "AI generation is unavailable right now.",
+      );
+    } finally {
+      setAiLoading(false);
+    }
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -199,6 +238,118 @@ export function ProductForm({
       ) : null}
 
       <FormError message={formError} />
+
+      <section
+        aria-labelledby="ai-content-heading"
+        className="rounded-lg border border-border bg-accent/40 p-5"
+      >
+        <h2
+          id="ai-content-heading"
+          className="flex items-center gap-2 font-display text-base font-bold"
+        >
+          <Sparkles className="size-4 text-primary" aria-hidden="true" />
+          AI listing assistant
+        </h2>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+          Generate an SEO title, meta description, product description, and tags from the details
+          below. Nothing is saved until you apply and submit the listing yourself.
+        </p>
+        <div className="mt-4 grid gap-2">
+          <Label htmlFor="ai-notes">
+            Notes for the AI <span className="font-normal text-muted-foreground">(optional)</span>
+          </Label>
+          <Input
+            id="ai-notes"
+            value={aiNotes}
+            disabled={aiLoading || submitting}
+            placeholder="e.g. target indie SaaS founders, mention dark mode"
+            onChange={(event) => setAiNotes(event.target.value)}
+          />
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          className="mt-3"
+          loading={aiLoading}
+          disabled={aiLoading || submitting}
+          onClick={() => void handleGenerateWithAi()}
+        >
+          <Sparkles aria-hidden="true" />
+          Generate with AI
+        </Button>
+        {aiError ? (
+          <p role="alert" className="mt-3 text-sm font-medium text-destructive">
+            {aiError}
+          </p>
+        ) : null}
+        {aiResult ? (
+          <div className="mt-4 space-y-4" aria-live="polite">
+            <div className="rounded-md bg-card p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                SEO title
+              </p>
+              <p className="mt-1 text-sm font-medium">{aiResult.seoTitle}</p>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="mt-2"
+                onClick={() => setName(aiResult.seoTitle.slice(0, 120))}
+              >
+                Use as product name
+              </Button>
+            </div>
+            <div className="rounded-md bg-card p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Meta description
+              </p>
+              <p className="mt-1 text-sm leading-6">{aiResult.metaDescription}</p>
+            </div>
+            <div className="rounded-md bg-card p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Description
+              </p>
+              <p className="mt-1 whitespace-pre-line text-sm leading-6">{aiResult.description}</p>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="mt-2"
+                onClick={() => setDescription(aiResult.description.slice(0, 4000))}
+              >
+                Use this description
+              </Button>
+            </div>
+            <div className="rounded-md bg-card p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Tags
+              </p>
+              <p className="mt-1 text-sm">{aiResult.tags.join(", ")}</p>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="mt-2"
+                onClick={() => setTags(aiResult.tags.join(", "))}
+              >
+                Use these tags
+              </Button>
+            </div>
+            {aiResult.improvementTips.length > 0 ? (
+              <div className="rounded-md bg-card p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Improvement tips
+                </p>
+                <ul className="mt-1 list-inside list-disc space-y-1 text-sm leading-6">
+                  {aiResult.improvementTips.map((tip) => (
+                    <li key={tip}>{tip}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </section>
 
       <div className="grid gap-2">
         <Label htmlFor="product-name">Product name</Label>
