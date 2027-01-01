@@ -32,13 +32,16 @@ export function resolveApiBaseUrl(): string {
       : "http://localhost:5000/api/v1";
   }
   const url = new URL(configured);
-  if (
-    typeof window !== "undefined" &&
-    isLoopbackHost(url.hostname) &&
-    isLoopbackHost(window.location.hostname) &&
-    url.hostname !== window.location.hostname
-  ) {
-    url.hostname = window.location.hostname;
+  if (typeof window !== "undefined") {
+    if (!isLoopbackHost(url.hostname)) {
+      // Deployed API on another site: call the page's own origin instead and
+      // let Next rewrites proxy to the API (see next.config.ts). The session
+      // cookie then stays first-party and is never blocked as third-party.
+      return `${window.location.origin}/api/v1`;
+    }
+    if (isLoopbackHost(window.location.hostname) && url.hostname !== window.location.hostname) {
+      url.hostname = window.location.hostname;
+    }
   }
   return url.toString().replace(/\/+$/, "");
 }

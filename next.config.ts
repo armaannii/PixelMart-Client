@@ -1,17 +1,41 @@
 import type { NextConfig } from "next";
 
+const LOOPBACK_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/;
+
+function isLoopbackHost(hostname: string): boolean {
+  return LOOPBACK_HOST.test(hostname) || hostname.endsWith(".localhost");
+}
+
 /**
- * Optional same-origin API proxy for deployments where the client and API
- * live on different sites (cross-site cookies get blocked by some browsers,
- * which makes sign-in appear to succeed but the user stays a guest).
+ * Same-origin API proxy for cross-site deployments.
  *
- * Enable by setting API_PROXY_TARGET to the deployed API origin (read at
- * BUILD time — rewrites are baked into the build manifest) and building the
- * client with NEXT_PUBLIC_API_URL=same-origin so browser calls go to the
- * page's own origin under /api/*. When unset, no rewrites are added and the
- * client talks to NEXT_PUBLIC_API_URL directly (local dev).
+ * When NEXT_PUBLIC_API_URL points at a non-loopback API origin (the deployed
+ * setup), browser calls would carry the session cookie cross-site — browsers
+ * that block third-party cookies then drop it and the user stays a guest
+ * after a successful sign-in. To make the cookie first-party, the client
+ * calls its own origin under /api/* (see resolveApiBaseUrl in
+ * src/lib/auth-client.ts) and these rewrites proxy to the API origin.
+ *
+ * The proxy target comes from API_PROXY_TARGET when set (read at BUILD
+ * time — rewrites are baked into the build manifest), otherwise it is
+ * derived from NEXT_PUBLIC_API_URL itself. Loopback API URLs (local dev)
+ * never get rewrites and are always called directly.
  */
-const apiProxyTarget = process.env.API_PROXY_TARGET?.replace(/\/+$/, "");
+function resolveProxyTarget(): string {
+  const explicit = process.env.API_PROXY_TARGET?.replace(/\/+$/, "");
+  if (explicit) return explicit;
+
+  const configured = process.env.NEXT_PUBLIC_API_URL ?? "";
+  if (!configured || configured === "same-origin") return "";
+  try {
+    const url = new URL(configured);
+    return isLoopbackHost(url.hostname) ? "" : url.origin;
+  } catch {
+    return "";
+  }
+}
+
+const apiProxyTarget = resolveProxyTarget();
 
 const nextConfig: NextConfig = apiProxyTarget
   ? {
