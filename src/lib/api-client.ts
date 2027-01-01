@@ -1,8 +1,8 @@
-import { fetchAccessToken } from "@/lib/auth-client";
+import { fetchAccessToken, resolveApiBaseUrl } from "@/lib/auth-client";
 
-/** Base URL of the versioned API (client-side; NEXT_PUBLIC_* is inlined at build). */
+/** Base URL of the versioned API (loopback-aligned with the page host in dev). */
 export function apiBaseUrl(): string {
-  return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1").replace(/\/+$/, "");
+  return resolveApiBaseUrl();
 }
 
 /**
