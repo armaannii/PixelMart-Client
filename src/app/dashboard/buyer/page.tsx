@@ -16,7 +16,7 @@ import { fetchBuyerOverview, type BuyerOverview } from "@/lib/buyer-dashboard-ap
 import { cn } from "@/lib/utils";
 
 function formatMoney(value: number): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "BDT" }).format(value);
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
 }
 
 const orderStatusStyles: Record<string, string> = {

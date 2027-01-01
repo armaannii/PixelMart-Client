@@ -163,7 +163,7 @@ export default function CartPage() {
               <div className="flex justify-between border-t border-border pt-3">
                 <dt className="font-medium">Subtotal</dt>
                 <dd className="font-display text-xl font-extrabold">
-                  {formatPrice(cart.subtotal, "BDT")}
+                  {formatPrice(cart.subtotal, "USD")}
                 </dd>
               </div>
             </dl>

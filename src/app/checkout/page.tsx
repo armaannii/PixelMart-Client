@@ -235,7 +235,7 @@ export default function CheckoutPage() {
                 <span className="block font-display font-bold">Stripe</span>
                 <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">
                   {stripeAvailable
-                    ? "International cards via Stripe Checkout (BDT totals converted at the configured rate)."
+                    ? "Pay securely with credit or debit card via Stripe Checkout."
                     : "Stripe is not configured on this deployment yet."}
                 </span>
               </span>
@@ -255,22 +255,22 @@ export default function CheckoutPage() {
           <dl className="mt-4 space-y-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Subtotal</dt>
-              <dd className="font-semibold">{formatPrice(regularSubtotal, "BDT")}</dd>
+              <dd className="font-semibold">{formatPrice(regularSubtotal, "USD")}</dd>
             </div>
             {discountTotal > 0 ? (
               <div className="flex justify-between text-accent-foreground">
                 <dt>Discount</dt>
-                <dd className="font-semibold">−{formatPrice(discountTotal, "BDT")}</dd>
+                <dd className="font-semibold">−{formatPrice(discountTotal, "USD")}</dd>
               </div>
             ) : null}
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Tax</dt>
-              <dd className="font-semibold">{formatPrice(0, "BDT")}</dd>
+              <dd className="font-semibold">{formatPrice(0, "USD")}</dd>
             </div>
             <div className="flex justify-between border-t border-border pt-3">
               <dt className="font-medium">Total to pay</dt>
               <dd className="font-display text-2xl font-extrabold">
-                {formatPrice(cart.subtotal, "BDT")}
+                {formatPrice(cart.subtotal, "USD")}
               </dd>
             </div>
           </dl>

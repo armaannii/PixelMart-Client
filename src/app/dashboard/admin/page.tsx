@@ -20,7 +20,7 @@ import {
 } from "@/lib/admin-api";
 
 function formatMoney(value: number): string {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "BDT" }).format(value);
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
 }
 
 function MonthlyDualChart({ data }: { data: AdminMonthlyPoint[] }) {

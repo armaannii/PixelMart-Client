@@ -109,7 +109,7 @@ function ResultContent() {
         {orderNumberParam || order?.orderNumber ? (
           <p className="mt-4 text-sm font-semibold">
             Order {order?.orderNumber ?? orderNumberParam}
-            {order ? ` · ${formatPrice(order.grandTotal, "BDT")}` : ""}
+            {order ? ` · ${formatPrice(order.grandTotal, "USD")}` : ""}
           </p>
         ) : null}
 
@@ -127,7 +127,7 @@ function ResultContent() {
                   {item.title}
                 </span>
                 <span className="whitespace-nowrap font-medium">
-                  {formatPrice(item.lineTotal, "BDT")}
+                  {formatPrice(item.lineTotal, "USD")}
                 </span>
               </li>
             ))}
