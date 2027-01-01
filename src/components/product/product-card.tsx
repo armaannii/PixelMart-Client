@@ -16,7 +16,13 @@ export interface ProductCardData {
   slug: string;
   description?: string;
   category?: { id: string; name?: string; slug?: string } | string | null;
-  seller?: { id: string; name?: string; avatarUrl?: string | null; verified?: boolean } | null;
+  seller?: {
+    id: string;
+    name?: string;
+    email?: string;
+    avatarUrl?: string | null;
+    verified?: boolean;
+  } | null;
   /** Regular price. */
   price: number;
   /** Discounted selling price, when present. */
@@ -30,6 +36,9 @@ export interface ProductCardData {
   reviewsCount?: number;
   totalSales?: number;
   isFeatured?: boolean;
+  publishedAt?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
   /** Only present on seller/admin responses. */
   rejectionReason?: string | null;
   digitalFile?: {

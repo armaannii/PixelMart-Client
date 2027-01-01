@@ -1,8 +1,8 @@
 "use client";
 import { PaginationControls } from "@/components/ui/pagination-controls";
-import { formatNumber } from "@/lib/format";
+import { formatDate, formatNumber, formatPrice } from "@/lib/format";
 
-import { Archive, Check, CircleAlert, Sparkles, Trash2, X } from "lucide-react";
+import { Archive, Check, CircleAlert, Eye, EyeOff, Sparkles, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { EmptyState } from "@/components/feedback/empty-state";
@@ -49,6 +49,7 @@ export default function AdminProductsPage() {
   const [aiReviewingId, setAiReviewingId] = useState<string | null>(null);
   const [aiReviews, setAiReviews] = useState<Record<string, ModerationReviewResult>>({});
   const [aiErrors, setAiErrors] = useState<Record<string, string>>({});
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   async function handleAiReview(product: ProductCardData) {
     setAiReviewingId(product.id);
@@ -243,6 +244,183 @@ export default function AdminProductsPage() {
                   </p>
                 ) : null}
 
+                {expandedId === product.id ? (
+                  <div className="mt-4 space-y-4 rounded-md border border-border bg-secondary/25 p-4 text-sm">
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      <div>
+                        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                          Pricing
+                        </p>
+                        <p className="mt-1 font-semibold">
+                          {formatPrice(product.effectivePrice ?? product.price)}
+                          {product.discountPrice != null ? (
+                            <span className="ml-2 text-xs font-normal text-muted-foreground line-through">
+                              {formatPrice(product.price)}
+                            </span>
+                          ) : null}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                          Category &amp; Slug
+                        </p>
+                        <p className="mt-1">
+                          {typeof product.category === "object" && product.category?.name
+                            ? product.category.name
+                            : "Uncategorized"}
+                          <span className="ml-1.5 text-xs text-muted-foreground">
+                            ({product.slug})
+                          </span>
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                          Seller
+                        </p>
+                        <p className="mt-1">
+                          {product.seller?.name ?? "Unknown"}
+                          {product.seller?.verified ? " · Verified" : ""}
+                          {product.seller?.email ? (
+                            <span className="block text-xs text-muted-foreground">
+                              {product.seller.email}
+                            </span>
+                          ) : null}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                          Deliverable Specification
+                        </p>
+                        <p className="mt-1">
+                          {product.digitalFile?.fileName ? (
+                            <>
+                              <span className="font-medium">{product.digitalFile.fileName}</span>
+                              {product.digitalFile.fileType ? (
+                                <span className="block text-xs text-muted-foreground">
+                                  {product.digitalFile.fileType}
+                                  {typeof product.digitalFile.fileSize === "number"
+                                    ? ` · ${(product.digitalFile.fileSize / 1024).toFixed(1)} KB`
+                                    : ""}
+                                </span>
+                              ) : null}
+                            </>
+                          ) : (
+                            <span className="text-destructive">No digital file attached</span>
+                          )}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                          Submitted
+                        </p>
+                        <p className="mt-1">
+                          {product.createdAt ? formatDate(product.createdAt) : "—"}
+                        </p>
+                      </div>
+                      {product.tags && product.tags.length > 0 ? (
+                        <div>
+                          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                            Tags
+                          </p>
+                          <div className="mt-1 flex flex-wrap gap-1.5">
+                            {product.tags.map((tag) => (
+                              <Badge key={tag} variant="outline" className="text-xs">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                        Description
+                      </p>
+                      <p className="mt-1 whitespace-pre-line leading-6 text-foreground">
+                        {product.description || "No description provided."}
+                      </p>
+                    </div>
+
+                    {product.thumbnailUrl ||
+                    (product.previewImages && product.previewImages.length > 0) ? (
+                      <div>
+                        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                          Media ({(product.thumbnailUrl ? 1 : 0) + (product.previewImages?.length ?? 0)})
+                        </p>
+                        <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                          {product.thumbnailUrl ? (
+                            <a
+                              href={product.thumbnailUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="group overflow-hidden rounded-md border border-border bg-card"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={product.thumbnailUrl}
+                                alt={`${product.name} thumbnail`}
+                                className="aspect-[4/3] w-full object-cover"
+                              />
+                              <span className="block px-2 py-1 text-xs text-muted-foreground">
+                                Thumbnail
+                              </span>
+                            </a>
+                          ) : null}
+                          {product.previewImages?.map((imageUrl, index) => (
+                            <a
+                              key={`${imageUrl}-${index}`}
+                              href={imageUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="overflow-hidden rounded-md border border-border bg-card"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={imageUrl}
+                                alt={`${product.name} preview ${index + 1}`}
+                                className="aspect-[4/3] w-full object-cover"
+                              />
+                              <span className="block px-2 py-1 text-xs text-muted-foreground">
+                                Preview {index + 1}
+                              </span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {aiErrors[product.id] ? (
+                  <p className="mt-3 text-sm text-destructive">{aiErrors[product.id]}</p>
+                ) : null}
+
+                {aiReviews[product.id] ? (
+                  <div className="mt-4 rounded-md border border-border bg-secondary/40 p-4 text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="flex items-center gap-1.5 font-semibold">
+                        <Sparkles className="size-4 text-primary" aria-hidden="true" />
+                        AI moderation review (advisory only)
+                      </p>
+                      <Badge variant="outline">
+                        Risk: {aiReviews[product.id].riskLevel} ·{" "}
+                        {aiReviews[product.id].recommendation.replace("_", " ")}
+                      </Badge>
+                    </div>
+                    <p className="mt-2 text-muted-foreground">
+                      {aiReviews[product.id].explanation}
+                    </p>
+                    {aiReviews[product.id].flags.length > 0 ? (
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+                        {aiReviews[product.id].flags.map((flag) => (
+                          <li key={flag}>{flag}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                ) : null}
+
                 {rejectingId === product.id ? (
                   <form
                     onSubmit={(event) => void handleReject(event, product)}
@@ -285,6 +463,20 @@ export default function AdminProductsPage() {
                   </form>
                 ) : (
                   <div className="mt-4 flex flex-wrap gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() =>
+                        setExpandedId((current) => (current === product.id ? null : product.id))
+                      }
+                    >
+                      {expandedId === product.id ? (
+                        <EyeOff className="size-4" aria-hidden="true" />
+                      ) : (
+                        <Eye className="size-4" aria-hidden="true" />
+                      )}
+                      {expandedId === product.id ? "Hide Details" : "View Details"}
+                    </Button>
                     {product.status === "Pending" ? (
                       <>
                         <Button
@@ -334,6 +526,16 @@ export default function AdminProductsPage() {
                         Archive
                       </Button>
                     ) : null}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      loading={aiReviewingId === product.id}
+                      disabled={aiReviewingId === product.id}
+                      onClick={() => void handleAiReview(product)}
+                    >
+                      <Sparkles className="size-4" aria-hidden="true" />
+                      AI review
+                    </Button>
                     <Button
                       variant="outline"
                       size="sm"

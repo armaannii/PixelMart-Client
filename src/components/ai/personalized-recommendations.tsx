@@ -58,8 +58,8 @@ export function PersonalizedRecommendations() {
         <Sparkles className="mx-auto size-8 text-primary" aria-hidden="true" />
         <p className="mt-3 font-display text-lg font-bold">Picked for you</p>
         <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-muted-foreground">
-          Sign in and save a few products to your wishlist — we'll surface catalogue picks matched
-          to your interests.
+          Sign in and save a few products to your wishlist — we&apos;ll surface catalogue picks
+          matched to your interests.
         </p>
         <Button className="mt-4" asChild>
           <Link href="/login?returnTo=%2Frecommendations">Sign in</Link>
@@ -115,8 +115,8 @@ export function PersonalizedRecommendations() {
   if (!results || results.length === 0) {
     return (
       <p className="rounded-lg border border-border bg-card p-5 text-sm leading-6 text-muted-foreground shadow-card">
-        Wishlist a few products or make a purchase and we'll start matching the catalogue to your
-        tastes here.
+        Wishlist a few products or make a purchase and we&apos;ll start matching the catalogue to
+        your tastes here.
       </p>
     );
   }
