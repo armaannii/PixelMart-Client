@@ -30,6 +30,12 @@ function profileHrefForRole(role: string | undefined): string {
   return "/dashboard/buyer/profile";
 }
 
+function dashboardHrefForRole(role: string | undefined): string {
+  if (role === "Admin") return "/dashboard/admin";
+  if (role === "Seller") return "/dashboard/seller";
+  return "/dashboard/buyer";
+}
+
 export function Logo() {
   return (
     <Link
@@ -235,10 +241,31 @@ export function Navbar() {
                   <span className="sr-only">Checking your session…</span>
                 </li>
               ) : user ? (
-                <li className="px-3 pt-3">
-                  <p className="truncate pb-2 text-sm text-muted-foreground">
+                <li className="space-y-2 px-3 pt-3">
+                  <p className="truncate text-sm text-muted-foreground">
                     Signed in as {user.email}
                   </p>
+                  <Button variant="outline" className="w-full" asChild>
+                    <Link
+                      href={profileHrefForRole((user as { role?: string }).role)}
+                      onClick={() => setOpen(false)}
+                    >
+                      Profile
+                    </Link>
+                  </Button>
+                  <Button variant="outline" className="w-full" asChild>
+                    <Link
+                      href={dashboardHrefForRole((user as { role?: string }).role)}
+                      onClick={() => setOpen(false)}
+                    >
+                      My Dashboard
+                    </Link>
+                  </Button>
+                  <Button variant="outline" className="w-full" asChild>
+                    <Link href="/wishlist" onClick={() => setOpen(false)}>
+                      Wishlist
+                    </Link>
+                  </Button>
                   <Button
                     variant="outline"
                     className="w-full"
