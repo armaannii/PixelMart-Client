@@ -24,7 +24,10 @@ export function GoogleButton({ onError }: { onError?: (message: string) => void 
 
   async function handleClick() {
     setLoading(true);
-    const { error } = await signIn.social({ provider: "google", callbackURL: readReturnTo() });
+    const returnTo = readReturnTo();
+    const callbackURL =
+      typeof window !== "undefined" ? `${window.location.origin}${returnTo}` : returnTo;
+    const { error } = await signIn.social({ provider: "google", callbackURL });
     if (error) {
       setLoading(false);
       const message = "Could not continue with Google. Please try again or use email instead.";
