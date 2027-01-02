@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { AssetShowcase } from "@/components/home/asset-showcase";
 import { CategoryTiles } from "@/components/home/category-tiles";
 import { CreatorsSection } from "@/components/home/creators-section";
+import { CuratedCollections } from "@/components/home/curated-collections";
 import { MetricMoment } from "@/components/home/metric-moment";
 import { Hero } from "@/components/home/hero";
 import { ProductSection } from "@/components/home/product-section";
@@ -149,6 +150,10 @@ export default function HomePage() {
 
       <Suspense fallback={null}>
         <MetricMoment />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <CuratedCollections />
       </Suspense>
 
       <CreatorsSection />

@@ -12,7 +12,7 @@ import { fetchApiData, type ProductList } from "@/lib/server-api";
 export async function Hero() {
   const [products, categories] = await Promise.all([
     fetchApiData<ProductList>("/products?limit=3&sort=totalSales"),
-    fetchApiData<ProductList>("/categories?limit=1"),
+    fetchApiData<ProductList>("/categories?limit=4"),
   ]);
 
   const showcase = products?.items ?? [];
@@ -46,6 +46,21 @@ export async function Hero() {
           <div className="mt-8">
             <SearchBar />
           </div>
+
+          {categories && categories.items.length > 0 ? (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="text-sm font-medium text-muted-foreground">Popular:</span>
+              {categories.items.slice(0, 4).map((category) => (
+                <Link
+                  key={category.id}
+                  href={`/explore?category=${encodeURIComponent(category.slug)}`}
+                  className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground/80 shadow-sm transition-all hover:border-foreground/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-px"
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </div>
+          ) : null}
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button size="lg" asChild>
