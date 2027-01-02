@@ -132,6 +132,25 @@ export function fetchSellerProduct(id: string): Promise<ProductCardData> {
   return authorizedRequest<ProductCardData>(`/products/seller/${id}`);
 }
 
+export interface CreatedCategory {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  isActive: boolean;
+}
+
+/** Seller-only: creates a custom category (server sets slug/defaults) and returns it. */
+export function createSellerCategory(input: {
+  name: string;
+  description?: string;
+}): Promise<CreatedCategory> {
+  return authorizedRequest<CreatedCategory>("/categories/seller", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
 export function createSellerProduct(payload: Record<string, unknown>): Promise<ProductCardData> {
   return authorizedRequest<ProductCardData>("/products", {
     method: "POST",

@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { isValidHttpUrl } from "@/lib/auth-validators";
 import type { ProductCardData } from "@/components/product/product-card";
 import {
+  createSellerCategory,
   createSellerProduct,
   updateSellerProduct,
   uploadProductFile,
@@ -52,6 +53,9 @@ export function ProductForm({
   const [category, setCategory] = useState(
     typeof initial?.category === "object" && initial?.category?.id ? initial.category.id : "",
   );
+  const [customCategoryName, setCustomCategoryName] = useState("");
+  const [customCategoryDescription, setCustomCategoryDescription] = useState("");
+  const isCustomCategory = category === "__custom__";
   const [price, setPrice] = useState(initial ? String(initial.price) : "");
   const [discountPrice, setDiscountPrice] = useState(
     initial?.discountPrice != null ? String(initial.discountPrice) : "",
@@ -126,6 +130,14 @@ export function ProductForm({
     if (description.trim().length < 10)
       errors.description = "Description must be at least 10 characters.";
     if (!category) errors.category = "Choose a category.";
+    if (isCustomCategory) {
+      if (customCategoryName.trim().length < 2 || customCategoryName.trim().length > 80) {
+        errors.customCategoryName = "Custom category name must be 2–80 characters.";
+      }
+      if (customCategoryDescription.trim().length > 300) {
+        errors.customCategoryDescription = "Description must be at most 300 characters.";
+      }
+    }
     if (!Number.isFinite(parsedPrice) || parsedPrice < 0) errors.price = "Enter a valid price.";
     if (parsedDiscount !== undefined && (!Number.isFinite(parsedDiscount) || parsedDiscount < 0)) {
       errors.discountPrice = "Enter a valid discount price.";
@@ -150,6 +162,19 @@ export function ProductForm({
 
     setSubmitting(true);
     try {
+      // Create a custom category first so a failure here doesn't orphan uploads.
+      let finalCategoryId = category;
+      if (isCustomCategory) {
+        setStatusMessage("Creating your custom category…");
+        const created = await createSellerCategory({
+          name: customCategoryName.trim(),
+          description: customCategoryDescription.trim() || undefined,
+        });
+        finalCategoryId = created.id;
+        setCategories((current) => [created, ...current]);
+        setCategory(created.id);
+      }
+
       setStatusMessage("Uploading images…");
       let finalThumbnailUrl = thumbnailUrl.trim();
       if (thumbnailFile) {
@@ -178,7 +203,7 @@ export function ProductForm({
       const payload: Record<string, unknown> = {
         name: name.trim(),
         description: description.trim(),
-        category,
+        category: finalCategoryId,
         price: parsedPrice,
         tags: tags
           .split(",")
@@ -370,7 +395,7 @@ export function ProductForm({
         <Select
           id="product-category"
           value={category}
-          disabled={submitting || categories.length === 0}
+          disabled={submitting}
           aria-invalid={Boolean(fieldErrors.category)}
           onChange={(event) => setCategory(event.target.value)}
         >
@@ -380,8 +405,58 @@ export function ProductForm({
               {option.name}
             </option>
           ))}
+          <option value="__custom__">+ Custom category…</option>
         </Select>
         <FieldError id="product-category-error" message={fieldErrors.category} />
+        {isCustomCategory ? (
+          <div className="space-y-3 rounded-md border border-dashed border-border p-4">
+            <div className="grid gap-2">
+              <Label htmlFor="custom-category-name">New category name</Label>
+              <Input
+                id="custom-category-name"
+                value={customCategoryName}
+                disabled={submitting}
+                aria-invalid={Boolean(fieldErrors.customCategoryName)}
+                aria-describedby={
+                  fieldErrors.customCategoryName ? "custom-category-name-error" : undefined
+                }
+                placeholder="e.g. Notion Templates"
+                onChange={(event) => setCustomCategoryName(event.target.value)}
+              />
+              <FieldError
+                id="custom-category-name-error"
+                message={fieldErrors.customCategoryName}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="custom-category-description">
+                Category description{" "}
+                <span className="font-normal text-muted-foreground">(optional)</span>
+              </Label>
+              <Input
+                id="custom-category-description"
+                value={customCategoryDescription}
+                disabled={submitting}
+                aria-invalid={Boolean(fieldErrors.customCategoryDescription)}
+                aria-describedby={
+                  fieldErrors.customCategoryDescription
+                    ? "custom-category-description-error"
+                    : undefined
+                }
+                placeholder="What belongs in this category?"
+                onChange={(event) => setCustomCategoryDescription(event.target.value)}
+              />
+              <FieldError
+                id="custom-category-description-error"
+                message={fieldErrors.customCategoryDescription}
+              />
+            </div>
+            <p className="text-xs text-muted-foreground">
+              The category is created when you submit, then this product is filed under it. Admins
+              can rename or remove it later.
+            </p>
+          </div>
+        ) : null}
       </div>
 
       <div className="grid gap-2">

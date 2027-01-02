@@ -507,6 +507,16 @@ export default function AdminProductsPage() {
                           <X className="size-4" aria-hidden="true" />
                           Reject
                         </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          loading={aiReviewingId === product.id}
+                          disabled={aiReviewingId === product.id || actingId === product.id}
+                          onClick={() => void handleAiReview(product)}
+                        >
+                          <Sparkles className="size-4" aria-hidden="true" />
+                          AI review
+                        </Button>
                       </>
                     ) : null}
                     {product.status !== "Archived" ? (
@@ -549,6 +559,48 @@ export default function AdminProductsPage() {
                     </Button>
                   </div>
                 )}
+
+                {aiErrors[product.id] ? (
+                  <p role="alert" className="mt-3 text-sm font-medium text-destructive">
+                    AI review unavailable: {aiErrors[product.id]}
+                  </p>
+                ) : null}
+                {aiReviews[product.id] ? (
+                  <div className="mt-4 rounded-md bg-accent/50 p-4" aria-live="polite">
+                    <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                      <Sparkles className="size-4 text-primary" aria-hidden="true" />
+                      AI moderation review — advisory only
+                      <Badge
+                        variant="outline"
+                        className={cn(
+                          "border-transparent capitalize",
+                          aiReviews[product.id].riskLevel === "high"
+                            ? "bg-destructive/10 text-destructive"
+                            : aiReviews[product.id].riskLevel === "medium"
+                              ? "bg-secondary text-secondary-foreground"
+                              : "bg-accent text-accent-foreground",
+                        )}
+                      >
+                        {aiReviews[product.id].riskLevel} risk
+                      </Badge>
+                    </p>
+                    <p className="mt-2 text-sm leading-6">
+                      {aiReviews[product.id].explanation}
+                    </p>
+                    {aiReviews[product.id].flags.length > 0 ? (
+                      <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6">
+                        {aiReviews[product.id].flags.map((flag) => (
+                          <li key={flag}>{flag}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                      Suggestion:{" "}
+                      {aiReviews[product.id].recommendation.replaceAll("_", " ")}. The AI never
+                      approves or rejects listings — you make the final decision above.
+                    </p>
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>
