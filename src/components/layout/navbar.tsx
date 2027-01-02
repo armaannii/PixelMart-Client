@@ -66,11 +66,11 @@ export function Logo() {
   return (
     <Link
       href="/"
-      className="inline-flex items-baseline item-center gap-1.5 rounded-sm font-display text-xl font-extrabold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex items-center gap-2 rounded-sm font-display text-xl font-extrabold leading-none tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label="PixelMart home"
     >
       <LogoMark className="size-7 shrink-0" />
-      PixelMart
+      <span>PixelMart</span>
     </Link>
   );
 }
@@ -285,8 +285,8 @@ export function Navbar() {
                           <span className="mt-0.5 block text-sm font-bold text-primary">
                             {formatPrice(
                               navFeatured.discountPrice ??
-                                navFeatured.effectivePrice ??
-                                navFeatured.price,
+                              navFeatured.effectivePrice ??
+                              navFeatured.price,
                             )}
                           </span>
                         </span>
@@ -342,6 +342,7 @@ export function Navbar() {
               </Link>
               <Button
                 variant="ghost"
+                className="hover:bg-red-500/15 hover:text-red-600"
                 loading={signingOut}
                 disabled={signingOut}
                 onClick={handleSignOut}
@@ -464,7 +465,7 @@ export function Navbar() {
                   </Button>
                   <Button
                     variant="outline"
-                    className="w-full"
+                    className="w-full hover:border-red-500/30 hover:bg-red-500/15 hover:text-red-600"
                     loading={signingOut}
                     disabled={signingOut}
                     onClick={handleSignOut}
