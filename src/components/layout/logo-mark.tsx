@@ -1,6 +1,6 @@
 /**
  * PixelMart logo mark: digital-product "pixels" (small rounded squares)
- * assembled into a "P" — the green loop is the product, the tangerine stem
+ * assembled into a "P" — the green loop is the product, the amber stem
  * is the download/sales tail. Used in the navbar, footer, and favicon.
  */
 export function LogoMark({ className }: { className?: string }) {
@@ -33,7 +33,7 @@ export function LogoMark({ className }: { className?: string }) {
         <rect key={`g-${col}-${row}`} {...at(col, row)} width={cell} height={cell} rx={1.4} fill="#87E64B" />
       ))}
       {stemCells.map(([col, row]) => (
-        <rect key={`o-${col}-${row}`} {...at(col, row)} width={cell} height={cell} rx={1.4} fill="#FF7A1A" />
+        <rect key={`o-${col}-${row}`} {...at(col, row)} width={cell} height={cell} rx={1.4} fill="#FFB020" />
       ))}
     </svg>
   );

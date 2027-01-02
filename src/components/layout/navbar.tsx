@@ -1,7 +1,7 @@
 "use client";
 import { getInitials } from "@/lib/format";
 
-import { ChevronDown, Search, ShoppingCart } from "lucide-react";
+import { ChevronDown, ShoppingCart } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -117,7 +117,6 @@ export function Navbar() {
   const { data: session, isPending } = useSession();
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
-  const [headerSearch, setHeaderSearch] = useState("");
   const [megaOpen, setMegaOpen] = useState(false);
   const [navCategories, setNavCategories] = useState<NavCategory[] | null>(null);
   const [navFeatured, setNavFeatured] = useState<NavFeaturedProduct | null>(null);
@@ -318,28 +317,6 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-2 md:flex" role="status">
-          <form
-            role="search"
-            className="relative hidden lg:block"
-            onSubmit={(event) => {
-              event.preventDefault();
-              const trimmed = headerSearch.trim();
-              router.push(trimmed ? `/explore?search=${encodeURIComponent(trimmed)}` : "/explore");
-            }}
-          >
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={headerSearch}
-              onChange={(event) => setHeaderSearch(event.target.value)}
-              placeholder="Search products…"
-              aria-label="Search products"
-              className="h-10 w-48 rounded-md border border-input bg-background/60 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:w-64"
-            />
-          </form>
           {isPending ? (
             <>
               <Skeleton className="h-9 w-20" />
