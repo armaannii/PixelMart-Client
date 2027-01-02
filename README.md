@@ -62,7 +62,7 @@ npm run dev                    # http://localhost:3000
 
 Tokens live in [`src/app/globals.css`](./src/app/globals.css) (shadcn CSS variables) and
 [`tailwind.config.ts`](./tailwind.config.ts): cool porcelain background, ink-navy surfaces,
-cobalt primary, tangerine accents; Space Grotesk display + Inter body type. shadcn/ui
+Envato-style green primary (#87e64b, dark text), tangerine accents; Space Grotesk display + Inter body type. shadcn/ui
 primitives are in `src/components/ui/` (button, input, textarea, label, select, badge,
 skeleton); feature components are grouped under `src/components/` by area
 (home, product, explore, seller, buyer/admin pages, auth, downloads, reviews, wishlist,

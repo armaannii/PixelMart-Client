@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
+import { LogoMark } from "@/components/layout/logo-mark";
 
 const columns = [
   {
@@ -38,8 +39,8 @@ export function Footer() {
       <Container className="py-14 sm:py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <p className="flex items-baseline gap-1.5 font-display text-xl font-extrabold tracking-tight">
-              <span aria-hidden="true" className="inline-block size-2.5 rounded-[3px] bg-coral" />
+            <p className="flex items-center gap-2 font-display text-xl font-extrabold tracking-tight">
+              <LogoMark className="size-7 shrink-0" />
               PixelMart
             </p>
             <p className="mt-3 max-w-xs text-sm leading-6 text-charcoal-foreground/70">

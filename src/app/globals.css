@@ -5,7 +5,8 @@
 /*
  * PixelMart design tokens (shadcn/ui CSS-variable convention).
  * Dark-first palette inspired by Envato Elements: deep navy canvas,
- * raised dark surfaces, bright royal-blue primary, tangerine highlights.
+ * raised dark surfaces, Envato-style green primary (#87e64b, dark text),
+ * tangerine highlights.
  */
 @layer base {
   :root {
@@ -14,9 +15,9 @@
     --foreground: 225 30% 95%; /* #eef0f7 */
     --card: 230 22% 14%; /* #171b2b raised surface */
     --card-foreground: 225 30% 95%;
-    --primary: 228 100% 62%; /* #3d5bff royal blue, brightened for dark bg */
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 228 100% 55%;
+    --primary: 96 78% 60%; /* #87e64b Envato-style green */
+    --primary-foreground: 95 62% 9%; /* dark ink on green (9.9:1 contrast) */
+    --primary-hover: 96 62% 49%; /* #6cc832 */
     --secondary: 230 20% 18%;
     --secondary-foreground: 225 25% 90%;
     --muted: 230 18% 16%;
@@ -30,7 +31,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 225 18% 24%;
     --input: 225 18% 24%;
-    --ring: 228 100% 62%;
+    --ring: 96 78% 60%;
     --radius: 0.625rem;
   }
 
