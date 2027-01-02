@@ -4,34 +4,33 @@
 
 /*
  * PixelMart design tokens (shadcn/ui CSS-variable convention).
- * Palette: cool porcelain, ink navy, cobalt signal blue, tangerine accent.
- * The warm paper / violet / coral scheme was replaced wholesale: cool
- * surfaces + cobalt give the marketplace a sharper, more technical voice,
- * with tangerine used sparingly for highlights (badges, stars, trending).
+ * Dark-first palette inspired by Envato Elements: deep navy canvas,
+ * raised dark surfaces, bright royal-blue primary, tangerine highlights.
  */
 @layer base {
   :root {
-    --background: 225 32% 97%; /* #f3f5fb cool porcelain */
-    --foreground: 228 38% 11%; /* #12172b ink navy */
-    --card: 0 0% 100%;
-    --card-foreground: 228 38% 11%;
-    --primary: 228 100% 52%; /* #1e3bff royal blue */
+    color-scheme: dark;
+    --background: 230 26% 9%; /* #10131f deep navy (Envato-style dark canvas) */
+    --foreground: 225 30% 95%; /* #eef0f7 */
+    --card: 230 22% 14%; /* #171b2b raised surface */
+    --card-foreground: 225 30% 95%;
+    --primary: 228 100% 62%; /* #3d5bff royal blue, brightened for dark bg */
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 228 100% 45%;
-    --secondary: 225 22% 93%;
-    --secondary-foreground: 228 30% 16%;
-    --muted: 225 18% 94%;
-    --muted-foreground: 228 14% 44%;
-    --accent: 26 100% 92%; /* tangerine tint */
-    --accent-foreground: 22 95% 40%; /* burnt orange ink */
-    --coral: 24 100% 52%; /* #ff7a1a tangerine (legacy token name) */
-    --charcoal: 228 38% 11%;
-    --charcoal-foreground: 225 32% 97%;
-    --destructive: 356 76% 48%;
+    --primary-hover: 228 100% 55%;
+    --secondary: 230 20% 18%;
+    --secondary-foreground: 225 25% 90%;
+    --muted: 230 18% 16%;
+    --muted-foreground: 225 14% 68%;
+    --accent: 24 55% 16%; /* dark tangerine tint surface */
+    --accent-foreground: 28 100% 74%; /* light tangerine text */
+    --coral: 24 100% 55%; /* #ff7a1a tangerine (legacy token name) */
+    --charcoal: 230 30% 6%; /* darker than canvas (bands/footer) */
+    --charcoal-foreground: 225 30% 95%;
+    --destructive: 356 85% 62%;
     --destructive-foreground: 0 0% 100%;
-    --border: 225 18% 87%;
-    --input: 225 16% 85%;
-    --ring: 228 100% 52%;
+    --border: 225 18% 24%;
+    --input: 225 18% 24%;
+    --ring: 228 100% 62%;
     --radius: 0.625rem;
   }
 

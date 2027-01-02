@@ -60,7 +60,7 @@ export async function CategoryTiles() {
             <Reveal key={category.id} delay={index * 0.06}>
               <Link
                 href={`/explore?category=${encodeURIComponent(category.slug)}`}
-                className="group block overflow-hidden rounded-lg border border-border bg-card shadow-card transition-[box-shadow,transform] duration-300 hover:shadow-[8px_8px_0_0_rgba(18,23,43,0.16)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group block overflow-hidden rounded-lg border border-border bg-card shadow-card transition-[box-shadow,transform] duration-300 hover:shadow-[8px_8px_0_0_rgba(0,0,0,0.5)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={`Browse ${category.name} products`}
               >
                 <div className="relative aspect-[16/9] overflow-hidden bg-secondary">

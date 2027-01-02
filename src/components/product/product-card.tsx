@@ -77,7 +77,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-[box-shadow,transform] duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_rgba(18,23,43,0.16)]",
+        "group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-[box-shadow,transform] duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_rgba(0,0,0,0.5)]",
         className,
       )}
     >

@@ -51,8 +51,8 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        card: "0 1px 2px rgb(33 31 36 / 0.05), 0 10px 30px -18px rgb(33 31 36 / 0.22)",
-        lift: "0 2px 4px rgb(33 31 36 / 0.06), 0 20px 40px -18px rgb(33 31 36 / 0.28)",
+        card: "0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.55)",
+        lift: "0 2px 4px rgb(0 0 0 / 0.45), 0 20px 44px -16px rgb(0 0 0 / 0.6)",
       },
     },
   },

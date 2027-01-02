@@ -11,7 +11,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-[4px_4px_0_0_hsl(var(--foreground))] hover:bg-primary-hover motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_hsl(var(--foreground))] active:translate-y-0 active:shadow-[2px_2px_0_0_hsl(var(--foreground))]",
+          "bg-primary text-primary-foreground shadow-[4px_4px_0_0_hsl(var(--charcoal))] hover:bg-primary-hover motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_hsl(var(--charcoal))] active:translate-y-0 active:shadow-[2px_2px_0_0_hsl(var(--charcoal))]",
         charcoal: "bg-charcoal text-charcoal-foreground shadow-sm hover:bg-charcoal/90",
         coral: "bg-coral text-white shadow-sm hover:bg-coral/90",
         outline:
