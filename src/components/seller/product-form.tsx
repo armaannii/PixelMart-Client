@@ -21,10 +21,7 @@ import {
   uploadProductImage,
 } from "@/lib/seller-dashboard-api";
 import { fetchApiData, type PaginatedResult } from "@/lib/server-api";
-import {
-  generateSellerContent,
-  type SellerContentResult,
-} from "@/lib/ai-recommendations-api";
+import { generateSellerContent, type SellerContentResult } from "@/lib/ai-recommendations-api";
 
 const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/gif,image/avif";
 const FILE_ACCEPT =

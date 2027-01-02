@@ -104,7 +104,11 @@ export function AiSmartSearch() {
             </Button>
           </div>
           {fieldError ? (
-            <p id="ai-smart-search-error" role="alert" className="text-sm font-medium text-destructive">
+            <p
+              id="ai-smart-search-error"
+              role="alert"
+              className="text-sm font-medium text-destructive"
+            >
               {fieldError}
             </p>
           ) : null}
@@ -150,7 +154,10 @@ export function AiSmartSearch() {
           </div>
         ) : result ? (
           <section aria-labelledby="ai-smart-results-heading" className="mt-8">
-            <h3 id="ai-smart-results-heading" className="font-display text-xl font-extrabold tracking-tight">
+            <h3
+              id="ai-smart-results-heading"
+              className="font-display text-xl font-extrabold tracking-tight"
+            >
               {result.total} result{result.total === 1 ? "" : "s"} for “{result.query}”
             </h3>
             {filterChips.length > 0 ? (

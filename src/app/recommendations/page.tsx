@@ -73,8 +73,8 @@ export default function RecommendationsPage() {
             Picked for you
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-            Matched server-side from your own wishlist and purchase interests. Your history stays
-            on PixelMart&apos;s servers — only public product metadata is ever sent to the AI.
+            Matched server-side from your own wishlist and purchase interests. Your history stays on
+            PixelMart&apos;s servers — only public product metadata is ever sent to the AI.
           </p>
         </Reveal>
         <Reveal delay={0.05} className="mt-6">

@@ -95,9 +95,7 @@ export function smartSearchAi(query: string): Promise<AiSmartSearchResponse> {
 }
 
 /** Authenticated: picks derived server-side from your wishlist/purchases; history never leaves the server. */
-export function fetchPersonalizedRecommendations(
-  limit = 6,
-): Promise<RecommendationResponse> {
+export function fetchPersonalizedRecommendations(limit = 6): Promise<RecommendationResponse> {
   return authorizedRequest<RecommendationResponse>(
     `/ai/recommendations/personalized?limit=${limit}`,
   );

@@ -346,7 +346,8 @@ export default function AdminProductsPage() {
                     (product.previewImages && product.previewImages.length > 0) ? (
                       <div>
                         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                          Media ({(product.thumbnailUrl ? 1 : 0) + (product.previewImages?.length ?? 0)})
+                          Media (
+                          {(product.thumbnailUrl ? 1 : 0) + (product.previewImages?.length ?? 0)})
                         </p>
                         <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
                           {product.thumbnailUrl ? (
@@ -584,9 +585,7 @@ export default function AdminProductsPage() {
                         {aiReviews[product.id].riskLevel} risk
                       </Badge>
                     </p>
-                    <p className="mt-2 text-sm leading-6">
-                      {aiReviews[product.id].explanation}
-                    </p>
+                    <p className="mt-2 text-sm leading-6">{aiReviews[product.id].explanation}</p>
                     {aiReviews[product.id].flags.length > 0 ? (
                       <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6">
                         {aiReviews[product.id].flags.map((flag) => (
@@ -595,9 +594,8 @@ export default function AdminProductsPage() {
                       </ul>
                     ) : null}
                     <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                      Suggestion:{" "}
-                      {aiReviews[product.id].recommendation.replaceAll("_", " ")}. The AI never
-                      approves or rejects listings — you make the final decision above.
+                      Suggestion: {aiReviews[product.id].recommendation.replaceAll("_", " ")}. The
+                      AI never approves or rejects listings — you make the final decision above.
                     </p>
                   </div>
                 ) : null}

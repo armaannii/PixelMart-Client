@@ -82,7 +82,11 @@ export function AiAssistant() {
             onChange={(event) => setQuestion(event.target.value)}
           />
           {fieldError ? (
-            <p id="ai-assistant-error" role="alert" className="text-sm font-medium text-destructive">
+            <p
+              id="ai-assistant-error"
+              role="alert"
+              className="text-sm font-medium text-destructive"
+            >
               {fieldError}
             </p>
           ) : null}
