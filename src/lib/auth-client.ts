@@ -21,7 +21,7 @@ function isLoopbackHost(hostname: string): boolean {
  * so sign-in appears to succeed but the user stays a guest.
  */
 export function resolveApiBaseUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api/v1";
+  const configured = process.env.NEXT_PUBLIC_BETTER_AUTH_URL ?? "http://localhost:5000/api/v1";
   // NEXT_PUBLIC_API_URL="same-origin" (or explicitly empty) enables
   // same-origin mode: browser calls go to this origin's /api/* and Next
   // rewrites proxy them to the deployed API (see next.config.ts), so

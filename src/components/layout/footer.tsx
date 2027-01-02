@@ -39,10 +39,10 @@ export function Footer() {
       <Container className="py-14 sm:py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <p className="flex items-center gap-2 font-display text-xl font-extrabold tracking-tight">
+            <Link href={"/"} className="flex items-center gap-2 font-display text-xl font-extrabold tracking-tight">
               <LogoMark className="size-7 shrink-0" />
               PixelMart
-            </p>
+            </Link>
             <p className="mt-3 max-w-xs text-sm leading-6 text-charcoal-foreground/70">
               Digital products from independent creators — templates, fonts, UI kits, and more, in
               one marketplace.
