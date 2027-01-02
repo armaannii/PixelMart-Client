@@ -28,7 +28,17 @@ import {
 } from "@/lib/seller-applications-api";
 import { cn } from "@/lib/utils";
 
-\n
+const navItems = [
+  { label: "Overview", href: "/dashboard/seller", icon: LayoutDashboard },
+  { label: "Add Product", href: "/dashboard/seller/products/new", icon: PlusCircle },
+  { label: "My Products", href: "/dashboard/seller/products", icon: Package },
+  { label: "Sales", href: "/dashboard/seller/sales", icon: ShoppingBag },
+  { label: "My Purchases", href: "/dashboard/seller/purchases", icon: Download },
+  { label: "Earnings", href: "/dashboard/seller/earnings", icon: Wallet },
+  { label: "Reviews", href: "/dashboard/seller/reviews", icon: Star },
+  { label: "Profile", href: "/dashboard/seller/profile", icon: UserRound },
+];
+
 const NAV_HREFS = navItems.map((item) => item.href);
 
 export default function SellerDashboardLayout({ children }: { children: ReactNode }) {

@@ -12,7 +12,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useSession } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
-\n
+const navItems = [
+  { label: "Overview", href: "/dashboard/buyer", icon: LayoutDashboard },
+  { label: "My Purchases", href: "/dashboard/buyer/purchases", icon: Package },
+  { label: "My Reviews", href: "/dashboard/buyer/reviews", icon: Star },
+  { label: "Profile", href: "/dashboard/buyer/profile", icon: UserRound },
+];
+
 const NAV_HREFS = navItems.map((item) => item.href);
 
 export default function BuyerDashboardLayout({ children }: { children: ReactNode }) {

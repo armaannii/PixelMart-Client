@@ -25,7 +25,19 @@ import { useSession } from "@/lib/auth-client";
 import { fetchCurrentUser } from "@/lib/seller-applications-api";
 import { cn } from "@/lib/utils";
 
-\n
+const navItems = [
+  { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
+  { label: "Users", href: "/dashboard/admin/users", icon: Users },
+  { label: "Seller Applications", href: "/admin/applications", icon: Store },
+  { label: "Seller Verifications", href: "/dashboard/admin/verifications", icon: BadgeCheck },
+  { label: "Products", href: "/dashboard/admin/products", icon: Package },
+  { label: "Orders", href: "/dashboard/admin/orders", icon: ShoppingBag },
+  { label: "My Purchases", href: "/dashboard/admin/purchases", icon: Download },
+  { label: "Payments", href: "/dashboard/admin/payments", icon: CreditCard },
+  { label: "Reviews", href: "/admin/reviews", icon: Star },
+  { label: "Profile", href: "/dashboard/admin/profile", icon: UserRound },
+];
+
 const NAV_HREFS = navItems.map((item) => item.href);
 
 export default function AdminDashboardLayout({ children }: { children: ReactNode }) {
