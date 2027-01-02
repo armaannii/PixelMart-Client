@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { AssetShowcase } from "@/components/home/asset-showcase";
+import { CategoryTiles } from "@/components/home/category-tiles";
 import { CreatorsSection } from "@/components/home/creators-section";
+import { MetricMoment } from "@/components/home/metric-moment";
 import { Hero } from "@/components/home/hero";
 import { ProductSection } from "@/components/home/product-section";
 import { ReviewsSection } from "@/components/home/reviews-section";
@@ -126,6 +128,10 @@ export default function HomePage() {
         <AssetShowcase />
       </Suspense>
 
+      <Suspense fallback={null}>
+        <CategoryTiles />
+      </Suspense>
+
       <ProductSection
         id="featured"
         title="Featured products"
@@ -140,6 +146,10 @@ export default function HomePage() {
         description="The best-selling digital products on PixelMart, ranked by total sales."
         queryPath="/products?limit=6&sort=totalSales"
       />
+
+      <Suspense fallback={null}>
+        <MetricMoment />
+      </Suspense>
 
       <CreatorsSection />
 

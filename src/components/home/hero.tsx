@@ -166,7 +166,9 @@ export async function Hero() {
                     aria-label={`View trending product ${showcase[2].name}`}
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-display text-base font-bold">{showcase[2].name}</p>
+                      <p className="truncate font-display text-base font-bold">
+                        {showcase[2].name}
+                      </p>
                       <p className="truncate text-sm text-charcoal-foreground/70">
                         {typeof showcase[2].totalSales === "number"
                           ? `${formatNumber(showcase[2].totalSales)} sales and counting`
