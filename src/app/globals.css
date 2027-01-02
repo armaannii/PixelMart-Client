@@ -55,3 +55,35 @@
     }
   }
 }
+
+@layer utilities {
+  /* Subtle dot lattice for hero/backdrop texture (PixelMart's print-shop feel). */
+  .bg-dot-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Gentle idle float for hero showcase cards; disabled for reduced motion. */
+  .animate-float {
+    animation: float 7s ease-in-out infinite alternate;
+  }
+  .animate-float-delayed {
+    animation: float 8s ease-in-out -3s infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float,
+    .animate-float-delayed {
+      animation: none;
+    }
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(7px);
+  }
+}
