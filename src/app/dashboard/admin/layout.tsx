@@ -25,18 +25,8 @@ import { useSession } from "@/lib/auth-client";
 import { fetchCurrentUser } from "@/lib/seller-applications-api";
 import { cn } from "@/lib/utils";
 
-const navItems = [
-  { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
-  { label: "Users", href: "/dashboard/admin/users", icon: Users },
-  { label: "Seller Applications", href: "/admin/applications", icon: Store },
-  { label: "Seller Verifications", href: "/dashboard/admin/verifications", icon: BadgeCheck },
-  { label: "Products", href: "/dashboard/admin/products", icon: Package },
-  { label: "Orders", href: "/dashboard/admin/orders", icon: ShoppingBag },
-  { label: "My Purchases", href: "/dashboard/admin/purchases", icon: Download },
-  { label: "Payments", href: "/dashboard/admin/payments", icon: CreditCard },
-  { label: "Reviews", href: "/admin/reviews", icon: Star },
-  { label: "Profile", href: "/dashboard/admin/profile", icon: UserRound },
-];
+\n
+const NAV_HREFS = navItems.map((item) => item.href);
 
 export default function AdminDashboardLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -107,10 +97,10 @@ export default function AdminDashboardLayout({ children }: { children: ReactNode
             <Link
               key={item.href}
               href={item.href}
-              aria-current={isNavActive(pathname, item.href) ? "page" : undefined}
+              aria-current={isNavActive(pathname, item.href, NAV_HREFS) ? "page" : undefined}
               className={cn(
                 "flex items-center gap-3 rounded-md px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                isNavActive(pathname, item.href)
+                isNavActive(pathname, item.href, NAV_HREFS)
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-foreground/75 hover:bg-accent hover:text-foreground",
               )}
@@ -134,10 +124,10 @@ export default function AdminDashboardLayout({ children }: { children: ReactNode
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isNavActive(pathname, item.href) ? "page" : undefined}
+                aria-current={isNavActive(pathname, item.href, NAV_HREFS) ? "page" : undefined}
                 className={cn(
                   "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isNavActive(pathname, item.href)
+                  isNavActive(pathname, item.href, NAV_HREFS)
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card text-foreground/80",
                 )}

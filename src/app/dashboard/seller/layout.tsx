@@ -28,16 +28,8 @@ import {
 } from "@/lib/seller-applications-api";
 import { cn } from "@/lib/utils";
 
-const navItems = [
-  { label: "Overview", href: "/dashboard/seller", icon: LayoutDashboard },
-  { label: "Add Product", href: "/dashboard/seller/products/new", icon: PlusCircle },
-  { label: "My Products", href: "/dashboard/seller/products", icon: Package },
-  { label: "Sales", href: "/dashboard/seller/sales", icon: ShoppingBag },
-  { label: "My Purchases", href: "/dashboard/seller/purchases", icon: Download },
-  { label: "Earnings", href: "/dashboard/seller/earnings", icon: Wallet },
-  { label: "Reviews", href: "/dashboard/seller/reviews", icon: Star },
-  { label: "Profile", href: "/dashboard/seller/profile", icon: UserRound },
-];
+\n
+const NAV_HREFS = navItems.map((item) => item.href);
 
 export default function SellerDashboardLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -123,10 +115,10 @@ export default function SellerDashboardLayout({ children }: { children: ReactNod
             <Link
               key={item.href}
               href={item.href}
-              aria-current={isNavActive(pathname, item.href) ? "page" : undefined}
+              aria-current={isNavActive(pathname, item.href, NAV_HREFS) ? "page" : undefined}
               className={cn(
                 "flex items-center gap-3 rounded-md px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                isNavActive(pathname, item.href)
+                isNavActive(pathname, item.href, NAV_HREFS)
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-foreground/75 hover:bg-accent hover:text-foreground",
               )}
@@ -150,10 +142,10 @@ export default function SellerDashboardLayout({ children }: { children: ReactNod
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isNavActive(pathname, item.href) ? "page" : undefined}
+                aria-current={isNavActive(pathname, item.href, NAV_HREFS) ? "page" : undefined}
                 className={cn(
                   "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isNavActive(pathname, item.href)
+                  isNavActive(pathname, item.href, NAV_HREFS)
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card text-foreground/80",
                 )}
