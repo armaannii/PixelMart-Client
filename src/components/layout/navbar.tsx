@@ -66,7 +66,7 @@ export function Logo() {
   return (
     <Link
       href="/"
-      className="inline-flex items-baseline gap-1.5 rounded-sm font-display text-xl font-extrabold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex items-baseline item-center gap-1.5 rounded-sm font-display text-xl font-extrabold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label="PixelMart home"
     >
       <LogoMark className="size-7 shrink-0" />
