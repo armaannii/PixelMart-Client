@@ -330,7 +330,7 @@ export function Navbar() {
               <Link
                 href={profileHrefForRole((user as { role?: string }).role)}
                 aria-label={`Profile (${user.name})`}
-                className="flex max-w-44 items-center gap-2 rounded-md text-sm font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex max-w-44 items-center gap-2 rounded-full pr-3 text-sm font-medium text-foreground/80 border border-2-accent transition-colors hover:text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span
                   aria-hidden="true"
