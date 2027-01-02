@@ -13,7 +13,7 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground shadow-[4px_4px_0_0_hsl(var(--charcoal))] hover:bg-primary-hover motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_hsl(var(--charcoal))] active:translate-y-0 active:shadow-[2px_2px_0_0_hsl(var(--charcoal))]",
         charcoal: "bg-charcoal text-charcoal-foreground shadow-sm hover:bg-charcoal/90",
-        coral: "bg-coral text-white shadow-sm hover:bg-coral/90",
+        coral: "bg-coral text-primary-foreground shadow-sm hover:bg-primary-hover",
         outline:
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",

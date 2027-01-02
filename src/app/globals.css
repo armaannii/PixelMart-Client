@@ -6,7 +6,7 @@
  * PixelMart design tokens (shadcn/ui CSS-variable convention).
  * Dark-first palette inspired by Envato Elements: deep navy canvas,
  * raised dark surfaces, Envato-style green primary (#87e64b, dark text),
- * amber-gold highlights.
+ * crisp white and green highlights.
  */
 @layer base {
   :root {
@@ -17,14 +17,14 @@
     --card-foreground: 225 30% 95%;
     --primary: 96 78% 60%; /* #87e64b Envato-style green */
     --primary-foreground: 95 62% 9%; /* dark ink on green (9.9:1 contrast) */
-    --primary-hover: 96 85% 66%; /* brighter lime on hover */
+    --primary-hover: 96 85% 68%; /* brighter lime on hover */
     --secondary: 230 20% 18%;
     --secondary-foreground: 225 25% 90%;
     --muted: 230 18% 16%;
     --muted-foreground: 225 14% 68%;
-    --accent: 32 55% 16%; /* dark amber tint surface */
-    --accent-foreground: 38 100% 72%; /* light amber text */
-    --coral: 38 100% 55%; /* #ffb020 amber gold (legacy token name) */
+    --accent: 96 38% 16%; /* dark green tint surface */
+    --accent-foreground: 0 0% 100%; /* crisp white text on hover/accent */
+    --coral: 96 78% 60%; /* #87e64b green highlight (legacy token name) */
     --charcoal: 230 30% 6%; /* darker than canvas (bands/footer) */
     --charcoal-foreground: 225 30% 95%;
     --destructive: 356 85% 62%;
