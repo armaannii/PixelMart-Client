@@ -37,6 +37,22 @@ export function getSafeReturnPath(value: string | null | undefined): string {
   }
 }
 
+/** Maps a user role to its default dashboard route. */
+export function dashboardPathForRole(role: string | undefined | null): string {
+  if (role === "Admin") return "/dashboard/admin";
+  if (role === "Seller") return "/dashboard/seller";
+  return "/dashboard/buyer";
+}
+
+/** Reads ?returnTo=… from the current URL, or null when absent/root. */
+export function readExplicitReturnTo(): string | null {
+  if (typeof window === "undefined") return null;
+  const raw = new URLSearchParams(window.location.search).get("returnTo");
+  if (!raw) return null;
+  const safe = getSafeReturnPath(raw);
+  return safe === "/" ? null : safe;
+}
+
 /** Reads ?returnTo=… from the current URL (client-side only). */
 export function readReturnTo(): string {
   if (typeof window === "undefined") return "/";

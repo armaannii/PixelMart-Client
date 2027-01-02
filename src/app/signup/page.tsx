@@ -13,11 +13,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signUp } from "@/lib/auth-client";
 import {
+  dashboardPathForRole,
   getAuthErrorMessage,
   isValidEmail,
   isValidHttpUrl,
   passwordChecks,
-  readReturnTo,
+  readExplicitReturnTo,
 } from "@/lib/auth-validators";
 import { useRedirectIfAuthenticated } from "@/lib/use-auth-redirect";
 import { cn } from "@/lib/utils";
@@ -77,7 +78,7 @@ export default function SignupPage() {
     }
 
     toast.success("Welcome to PixelMart", { description: "Your buyer account is ready." });
-    router.push(readReturnTo());
+    router.push(readExplicitReturnTo() ?? dashboardPathForRole("Buyer"));
     router.refresh();
   }
 

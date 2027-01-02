@@ -12,7 +12,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signIn } from "@/lib/auth-client";
-import { getAuthErrorMessage, isValidEmail, readReturnTo } from "@/lib/auth-validators";
+import {
+  dashboardPathForRole,
+  getAuthErrorMessage,
+  isValidEmail,
+  readExplicitReturnTo,
+} from "@/lib/auth-validators";
 import { useRedirectIfAuthenticated } from "@/lib/use-auth-redirect";
 
 export default function LoginPage() {
@@ -36,7 +41,7 @@ export default function LoginPage() {
     if (Object.keys(errors).length > 0) return;
 
     setLoading(true);
-    const { error } = await signIn.email({ email: email.trim(), password });
+    const { data, error } = await signIn.email({ email: email.trim(), password });
     setLoading(false);
 
     if (error) {
@@ -46,8 +51,9 @@ export default function LoginPage() {
       return;
     }
 
+    const role = (data?.user as { role?: string } | undefined)?.role;
     toast.success("Welcome back", { description: "You are signed in." });
-    router.push(readReturnTo());
+    router.push(readExplicitReturnTo() ?? dashboardPathForRole(role));
     router.refresh();
   }
 
