@@ -70,7 +70,11 @@ export async function fetchApiData<T>(path: string): Promise<T | null> {
     if (!response.ok) return null;
     const envelope = (await response.json()) as ApiEnvelope<T>;
     return envelope.data ?? null;
-  } catch {
+  } catch (error) {
+    // Server-side only diagnostic (values are URL path + error name, no secrets).
+    console.error(
+      `[server-api] fetch failed for ${path}: ${error instanceof Error ? error.message : "unknown error"}`,
+    );
     return null;
   }
 }
