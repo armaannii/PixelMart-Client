@@ -4,31 +4,34 @@
 
 /*
  * PixelMart design tokens (shadcn/ui CSS-variable convention).
- * Palette: warm paper, charcoal ink, electric violet, coral highlight.
+ * Palette: cool porcelain, ink navy, cobalt signal blue, tangerine accent.
+ * The warm paper / violet / coral scheme was replaced wholesale: cool
+ * surfaces + cobalt give the marketplace a sharper, more technical voice,
+ * with tangerine used sparingly for highlights (badges, stars, trending).
  */
 @layer base {
   :root {
-    --background: 40 30% 97%; /* #faf7f1 warm off-white */
-    --foreground: 262 9% 13%; /* charcoal ink */
+    --background: 225 32% 97%; /* #f3f5fb cool porcelain */
+    --foreground: 228 38% 11%; /* #12172b ink navy */
     --card: 0 0% 100%;
-    --card-foreground: 262 9% 13%;
-    --primary: 262 89% 56%; /* electric violet #6c2bee */
+    --card-foreground: 228 38% 11%;
+    --primary: 230 100% 58%; /* #2e4bff cobalt */
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 262 88% 48%;
-    --secondary: 40 22% 93%;
-    --secondary-foreground: 262 9% 16%;
-    --muted: 40 20% 93%;
-    --muted-foreground: 262 7% 42%;
-    --accent: 13 100% 95%; /* coral tint */
-    --accent-foreground: 13 90% 42%; /* coral ink */
-    --coral: 13 100% 65%; /* #ff6b4a */
-    --charcoal: 262 9% 13%;
-    --charcoal-foreground: 40 25% 94%;
-    --destructive: 4 82% 46%;
+    --primary-hover: 230 100% 50%;
+    --secondary: 225 22% 93%;
+    --secondary-foreground: 228 30% 16%;
+    --muted: 225 18% 94%;
+    --muted-foreground: 228 14% 44%;
+    --accent: 26 100% 92%; /* tangerine tint */
+    --accent-foreground: 22 95% 40%; /* burnt orange ink */
+    --coral: 24 100% 52%; /* #ff7a1a tangerine (legacy token name) */
+    --charcoal: 228 38% 11%;
+    --charcoal-foreground: 225 32% 97%;
+    --destructive: 356 76% 48%;
     --destructive-foreground: 0 0% 100%;
-    --border: 38 20% 87%;
-    --input: 38 20% 85%;
-    --ring: 262 89% 56%;
+    --border: 225 18% 87%;
+    --input: 225 16% 85%;
+    --ring: 230 100% 58%;
     --radius: 0.625rem;
   }
 

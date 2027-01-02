@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 /**
- * Editorial section heading: large Manrope title, quiet Inter supporting copy,
+ * Editorial section heading: large Space Grotesk title, quiet Inter supporting copy,
  * optional action aligned to the right on larger screens.
  */
 export function SectionHeading({

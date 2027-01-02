@@ -1,4 +1,5 @@
 import { formatNumber, formatPrice } from "@/lib/format";
+import { Star } from "lucide-react";
 import Link from "next/link";
 
 import { SearchBar } from "@/components/home/search-bar";
@@ -35,7 +36,7 @@ export async function Hero() {
       <Container className="relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
         <Reveal>
           <h1 className="font-display text-[2.75rem] font-extrabold leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            Digital products worth your attention<span className="text-coral">.</span>
+            Digital products worth your attention.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
             Templates, fonts, UI kits, and tools from independent creators — reviewed before they
@@ -80,19 +81,21 @@ export async function Hero() {
 
         <Reveal delay={0.12} className="relative">
           {showcase.length > 0 ? (
-            <div className="group relative" aria-hidden="true">
+            <div className="group relative">
               <div
                 aria-hidden="true"
                 className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/15 via-transparent to-coral/15 blur-xl"
               />
               <div className="relative grid grid-cols-2 gap-4 sm:gap-5">
                 {showcase.slice(0, 2).map((product, index) => (
-                  <div
+                  <Link
                     key={product.id}
+                    href={`/products/${product.slug}`}
+                    aria-label={`View ${product.name}`}
                     className={
                       index === 0
-                        ? "-rotate-2 translate-y-1 transition-transform duration-500 group-hover:rotate-0"
-                        : "translate-y-5 rotate-2 transition-transform duration-500 group-hover:rotate-0"
+                        ? "-rotate-2 translate-y-1 transition-transform duration-500 group-hover:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:rounded-lg"
+                        : "translate-y-5 rotate-2 transition-transform duration-500 group-hover:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:rounded-lg"
                     }
                   >
                     <div
@@ -130,12 +133,38 @@ export async function Hero() {
                         </span>
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
+
+              {typeof showcase[0].rating === "number" ? (
+                <div
+                  aria-hidden="true"
+                  className="animate-float-delayed absolute -top-4 right-4 hidden items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold shadow-lift sm:flex"
+                >
+                  <Star className="size-3.5 fill-coral text-coral" aria-hidden="true" />
+                  {showcase[0].rating.toFixed(1)}
+                  <span className="font-normal text-muted-foreground">
+                    · {formatNumber(showcase[0].reviewsCount ?? 0)} reviews
+                  </span>
+                </div>
+              ) : null}
+              {typeof showcase[0].totalSales === "number" ? (
+                <div
+                  aria-hidden="true"
+                  className="animate-float absolute -bottom-3 left-4 hidden items-center gap-1.5 rounded-full bg-charcoal px-3 py-1.5 text-xs font-semibold text-charcoal-foreground shadow-lift sm:flex"
+                >
+                  {formatNumber(showcase[0].totalSales)} sales
+                </div>
+              ) : null}
+
               {showcase[2] ? (
                 <div className="relative mt-8 rotate-1 transition-transform duration-500 group-hover:rotate-0">
-                  <div className="flex items-center justify-between gap-3 rounded-lg bg-charcoal px-5 py-4 text-charcoal-foreground shadow-lift">
+                  <Link
+                    href={`/products/${showcase[2].slug}`}
+                    className="flex items-center justify-between gap-3 rounded-lg bg-charcoal px-5 py-4 text-charcoal-foreground shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    aria-label={`View trending product ${showcase[2].name}`}
+                  >
                     <div className="min-w-0">
                       <p className="truncate font-display text-base font-bold">{showcase[2].name}</p>
                       <p className="truncate text-sm text-charcoal-foreground/70">
@@ -145,7 +174,7 @@ export async function Hero() {
                       </p>
                     </div>
                     <Badge variant="coral">Trending</Badge>
-                  </div>
+                  </Link>
                 </div>
               ) : null}
             </div>
